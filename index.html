@@ -19,6 +19,10 @@
       --accent-soft: rgba(225, 29, 72, 0.15);
       --success: #10b981;
       --success-soft: rgba(16, 185, 129, 0.15);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
       --radius: 14px;
     }
 
@@ -34,7 +38,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding-bottom: 135px;
+      padding-bottom: 140px;
     }
 
     /* Header */
@@ -90,7 +94,7 @@
 
     /* Main Container */
     main {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -145,26 +149,36 @@
       border-color: var(--accent);
     }
 
-    /* Week Segmented Toggle */
+    /* Segmented Toggles */
     .segmented {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, 1fr);
       background: var(--surface-2);
       padding: 4px;
       border-radius: 11px;
       border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .segmented.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .segmented.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
     }
 
     .seg-btn {
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 9px;
-      font-size: 14px;
+      padding: 8px 6px;
+      font-size: 13px;
       font-weight: 700;
       border-radius: 8px;
       cursor: pointer;
       transition: 0.15s ease;
+      text-align: center;
     }
 
     .seg-btn.active {
@@ -172,12 +186,53 @@
       color: #fff;
     }
 
-    /* Collapsible Info Box */
+    /* Split Tabs */
+    .split-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 540px) {
+      .split-tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .split-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 11px;
+      padding: 10px 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s ease;
+    }
+
+    .split-tab small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0.8;
+      margin-bottom: 2px;
+    }
+
+    .split-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Collapsible Info & Weekly Schedule Box */
     .info-accordion {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       overflow: hidden;
     }
 
@@ -186,11 +241,11 @@
       background: none;
       border: none;
       color: var(--text);
-      padding: 14px 16px;
+      padding: 13px 15px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       text-align: left;
@@ -198,7 +253,7 @@
 
     .info-content {
       display: none;
-      padding: 0 16px 16px;
+      padding: 0 15px 15px;
       border-top: 1px solid var(--border);
       font-size: 13.5px;
       color: #d6d6df;
@@ -231,6 +286,77 @@
       font-size: 12px;
       font-weight: 700;
       margin: 6px 0 10px;
+    }
+
+    /* 7-Day Week Schedule Grid */
+    .week-days-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .day-row {
+      display: grid;
+      grid-template-columns: 58px 1fr auto 34px;
+      gap: 8px;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+
+    .day-row.day-done {
+      background: var(--success-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .day-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .day-tasks {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 12.5px;
+    }
+
+    .day-train-link {
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: rgba(225, 29, 72, 0.6);
+      text-underline-offset: 2px;
+    }
+
+    .day-cardio-text {
+      color: #c4c4d0;
+      font-size: 12px;
+    }
+
+    .diet-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .diet-lowcarb {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .diet-ladetag {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.35);
     }
 
     /* Progress Bar */
@@ -281,6 +407,13 @@
       margin-bottom: 10px;
     }
 
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
     .muscle-tag {
       display: inline-block;
       font-size: 11px;
@@ -291,7 +424,17 @@
       background: var(--accent-soft);
       padding: 3px 8px;
       border-radius: 6px;
-      margin-bottom: 5px;
+    }
+
+    .plus-kg-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 2px 8px;
+      border-radius: 6px;
     }
 
     .ex-title {
@@ -380,13 +523,13 @@
     }
 
     .check-btn {
-      width: 38px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text-muted);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -395,7 +538,8 @@
       margin-left: auto;
     }
 
-    .set-row.done .check-btn {
+    .set-row.done .check-btn,
+    .day-row.day-done .check-btn {
       background: var(--success);
       border-color: var(--success);
       color: #071b13;
@@ -410,6 +554,33 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+    }
+
+    /* HIIT Widget */
+    .hiit-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .hiit-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .hiit-start-btn {
+      background: var(--accent);
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 8px;
+      border-radius: 9px;
+      cursor: pointer;
     }
 
     /* Calculator View */
@@ -499,7 +670,7 @@
       font-weight: 800;
     }
 
-    /* Placeholder Cards for upcoming PDF sections */
+    /* Placeholder Cards */
     .placeholder-card {
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -516,13 +687,13 @@
       margin-bottom: 6px;
     }
 
-    /* Sticky Rest Timer Bar */
+    /* Sticky Rest & HIIT Timer Bar */
     .timer-bar {
       position: fixed;
       bottom: 66px;
       left: 12px;
       right: 12px;
-      max-width: 696px;
+      max-width: 716px;
       margin: 0 auto;
       background: #1b1b22;
       border: 1px solid var(--accent);
@@ -532,11 +703,21 @@
       justify-content: space-between;
       align-items: center;
       z-index: 45;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.65);
     }
 
     .timer-bar.visible {
       display: flex;
+    }
+
+    .timer-bar.hiit-sprint {
+      border-color: #ef4444;
+      background: #2b1116;
+    }
+
+    .timer-bar.hiit-recover {
+      border-color: var(--success);
+      background: #10241d;
     }
 
     .timer-display {
@@ -550,6 +731,7 @@
       font-size: 11px;
       color: var(--text-muted);
       display: block;
+      font-weight: 700;
     }
 
     .timer-actions {
@@ -694,22 +876,57 @@
           </div>
           <div>
             <label class="small-label" for="phaseSelect">Trainingsblock</label>
-            <select id="phaseSelect" onchange="renderWorkout()">
+            <select id="phaseSelect" onchange="changePhase()">
               <option value="w1_2">Woche 1 – 2 (Kraftausdauer)</option>
+              <option value="p1">Phase 1 (Woche 1 – 4)</option>
             </select>
           </div>
         </div>
 
+        <!-- Body Type Selector (visible in Phase 1) -->
+        <div id="bodyTypeWrap" style="display:none; margin-bottom: 12px;">
+          <label class="small-label">Körpertyp (Wochenplan & Cardio/Ernährung)</label>
+          <div class="segmented cols-3">
+            <button class="seg-btn" id="bt-ektomorph" onclick="setBodyType('ektomorph')">Ektomorph</button>
+            <button class="seg-btn" id="bt-mesomorph" onclick="setBodyType('mesomorph')">Mesomorph</button>
+            <button class="seg-btn" id="bt-endomorph" onclick="setBodyType('endomorph')">Endomorph</button>
+          </div>
+        </div>
+
         <label class="small-label">Aktuelle Woche</label>
-        <div class="segmented">
-          <button class="seg-btn active" id="btn-w1" onclick="setWeek(1)">Woche 1</button>
-          <button class="seg-btn" id="btn-w2" onclick="setWeek(2)">Woche 2</button>
+        <div class="segmented" id="weekSelectorGrid"></div>
+      </div>
+
+      <!-- Phase 1: 7-Day Weekly Schedule Accordion -->
+      <div class="info-accordion open" id="weekScheduleAccordion" style="display:none;">
+        <button class="info-header" onclick="toggleSimpleAccordion('weekScheduleAccordion', 'schedArrow')">
+          <span id="weekScheduleTitle">📅 Wochenplan (Tag 1 – 7)</span>
+          <span id="schedArrow">▲</span>
+        </button>
+        <div class="info-content">
+          <div class="week-days-list" id="weekDaysContainer"></div>
         </div>
       </div>
 
-      <!-- Erklärung & Ernährung Accordion -->
+      <!-- Phase 1: Split Selector Tabs -->
+      <div class="split-tabs" id="splitTabsWrap" style="display:none;">
+        <button class="split-tab" id="split-tag1" onclick="setSplit('tag1')">
+          <small>Tag 1</small>Brust / Bizeps
+        </button>
+        <button class="split-tab" id="split-tag2" onclick="setSplit('tag2')">
+          <small>Tag 2</small>Beine / Bauch
+        </button>
+        <button class="split-tab" id="split-tag3" onclick="setSplit('tag3')">
+          <small>Tag 3</small>Rücken / Triceps
+        </button>
+        <button class="split-tab" id="split-cardio" onclick="setSplit('cardio')">
+          <small>Ausdauer</small>Cardio (LISS/HIIT)
+        </button>
+      </div>
+
+      <!-- Kraftausdauer Erklärung Accordion (visible in w1_2) -->
       <div class="info-accordion" id="infoAccordion">
-        <button class="info-header" onclick="toggleAccordion()">
+        <button class="info-header" onclick="toggleSimpleAccordion('infoAccordion', 'accArrow')">
           <span>📖 Erklärung: Training & Ernährung (Woche 1–2)</span>
           <span id="accArrow">▼</span>
         </button>
@@ -725,13 +942,13 @@
       </div>
 
       <!-- Progress Bar -->
-      <div class="progress-wrap">
+      <div class="progress-wrap" id="progressWrap">
         <span id="progressText">0 / 0 Sätze</span>
         <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
         <button class="icon-btn" style="padding: 4px 8px; font-size: 11px;" onclick="resetCurrentWeekChecks()">Reset Haken</button>
       </div>
 
-      <!-- Exercise List -->
+      <!-- Exercise / Cardio List -->
       <div id="exerciseContainer"></div>
     </section>
 
@@ -740,17 +957,17 @@
       <div class="calc-card">
         <h2>Intensitätenrechner (1RM)</h2>
         <p class="calc-desc">
-          Gib das Gewicht und die maximal geschafften Wiederholungen aus Deinem ersten Testsatz ein. Die App berechnet Dein 1RM und die Zielgewichte für den Plan.
+          Gib das Gewicht und die maximal geschafften Wiederholungen aus Deinem Testsatz ein. Die App berechnet Dein 1RM und alle Zielgewichte (55 % bis 90 %).
         </p>
 
         <div class="calc-grid">
           <div>
             <label class="small-label" for="calcWeight">Gewicht (kg)</label>
-            <input type="number" id="calcWeight" placeholder="z. B. 60" inputmode="decimal" oninput="calculate1RM()" />
+            <input type="number" id="calcWeight" placeholder="z. B. 80" inputmode="decimal" oninput="calculate1RM()" />
           </div>
           <div>
             <label class="small-label" for="calcReps">Geschaffte Wdh.</label>
-            <input type="number" id="calcReps" placeholder="z. B. 12" inputmode="numeric" oninput="calculate1RM()" />
+            <input type="number" id="calcReps" placeholder="z. B. 8" inputmode="numeric" oninput="calculate1RM()" />
           </div>
         </div>
 
@@ -767,8 +984,8 @@
     <!-- TAB 3: ÜBUNGEN -->
     <section id="view-exercises" class="view">
       <div class="calc-card">
-        <h2>Übungserklärungen</h2>
-        <p class="calc-desc">Alle Übungen aus Woche 1–2 im Überblick. Sobald Du die Erklärungen aus dem PDF schickst, hinterlege ich hier die Schritt-für-Schritt-Anleitungen.</p>
+        <h2>Übungsübersicht</h2>
+        <p class="calc-desc">Alle Übungen aus Woche 1–2 und Phase 1. Sobald Du die Übungserklärungen aus dem PDF schickst, hinterlege ich hier die Schritt-für-Schritt-Anleitungen.</p>
         <div id="exerciseLexicon"></div>
       </div>
     </section>
@@ -777,24 +994,27 @@
     <section id="view-recipes" class="view">
       <div class="calc-card">
         <h2>Ernährung & Rezepte</h2>
-        <p class="calc-desc"><strong>Aktuelle Vorgabe (Woche 1–2):</strong> Haltungskalorien nach Tabelle „Deload“ auf Deinem Mahlzeitenplan.</p>
+        <p class="calc-desc">
+          <strong>Woche 1–2:</strong> Haltungskalorien nach Tabelle „Deload“.<br/>
+          <strong>Phase 1:</strong> Wechsel zwischen <strong>Lowcarb</strong> und <strong>Ladetagen</strong> gemäß Deinem Körpertyp-Wochenplan (Ektomorph / Mesomorph / Endomorph).
+        </p>
         <div class="placeholder-card">
           <h3>Rezepte & Mahlzeitenplan</h3>
-          <p>Schicke mir im Chat einfach die Rezepte und Tabellen aus dem PDF – ich baue hier eine durchsuchbare Rezeptsammlung mit Nährwerten ein.</p>
+          <p>Schicke mir im Chat einfach die Rezepte und Kalorientabellen aus dem PDF – ich baue hier eine durchsuchbare Rezeptsammlung mit Nährwerten ein.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FLOATING REST TIMER -->
+  <!-- FLOATING REST & HIIT TIMER -->
   <div class="timer-bar" id="timerBar">
     <div>
       <span class="timer-label" id="timerExName">Satzpause</span>
       <div class="timer-display" id="timerDisplay">01:30</div>
     </div>
     <div class="timer-actions">
-      <button class="t-btn" onclick="adjustTimer(-15)">-15s</button>
-      <button class="t-btn" onclick="adjustTimer(15)">+15s</button>
+      <button class="t-btn" id="btnMinus15" onclick="adjustTimer(-15)">-15s</button>
+      <button class="t-btn" id="btnPlus15" onclick="adjustTimer(15)">+15s</button>
       <button class="t-btn primary" id="timerToggleBtn" onclick="toggleTimerPause()">Pause</button>
       <button class="t-btn" onclick="stopTimer()">✕</button>
     </div>
@@ -838,111 +1058,184 @@
     // ==========================================
     // PROGRAMMDATEN (3.0 REVOLUTION)
     // ==========================================
-    const TRAINING_DATA = {
+    const WORKOUT_SPLITS = {
       w1_2: {
         title: "Woche 1 – 2 (Kraftausdauer)",
         exercises: [
-          {
-            id: "squat",
-            muscle: "Beine / Po",
-            name: "Kniebeugen (Anfänger: Multipresse)",
-            intensity: "55%",
-            restSec: 90,
-            restLabel: "01:30",
-            w1: { sets: 2, reps: "20", type: "reps" },
-            w2: { sets: 3, reps: "20", type: "reps" }
-          },
-          {
-            id: "leg_curl",
-            muscle: "Beinbeuger",
-            name: "Beinbeuger Gerät",
-            intensity: "55%",
-            restSec: 90,
-            restLabel: "01:30",
-            w1: { sets: 2, reps: "20", type: "reps" },
-            w2: { sets: 3, reps: "20", type: "reps" }
-          },
-          {
-            id: "chest_press",
-            muscle: "Brust",
-            name: "Brustpresse",
-            intensity: "55%",
-            restSec: 90,
-            restLabel: "01:30",
-            w1: { sets: 3, reps: "20", type: "reps" },
-            w2: { sets: 3, reps: "20", type: "reps" }
-          },
-          {
-            id: "lat_pulldown",
-            muscle: "Rücken",
-            name: "Latzug",
-            intensity: "55%",
-            restSec: 90,
-            restLabel: "01:30",
-            w1: { sets: 2, reps: "20", type: "reps" },
-            w2: { sets: 3, reps: "20", type: "reps" }
-          },
-          {
-            id: "incline_press",
-            muscle: "Brust",
-            name: "Incline Press",
-            intensity: "65%",
-            restSec: 90,
-            restLabel: "01:30",
-            w1: { sets: 2, reps: "15", type: "reps" },
-            w2: { sets: 3, reps: "15", type: "reps" }
-          },
-          {
-            id: "cable_row",
-            muscle: "Rücken",
-            name: "Kabelrudern",
-            intensity: "55%",
-            restSec: 90,
-            restLabel: "01:30",
-            w1: { sets: 3, reps: "20", type: "reps" },
-            w2: { sets: 3, reps: "20", type: "reps" }
-          },
-          {
-            id: "hyperextensions",
-            muscle: "unterer Rücken",
-            name: "Hyperextensions",
-            intensity: "55%",
-            restSec: 90,
-            restLabel: "01:30",
-            w1: { sets: 3, reps: "20", type: "reps" },
-            w2: { sets: 3, reps: "25", type: "reps" }
-          },
-          {
-            id: "lateral_raise",
-            muscle: "Schultern",
-            name: "Seitheben",
-            intensity: "55%",
-            restSec: 90,
-            restLabel: "01:30",
-            w1: { sets: 3, reps: "20", type: "reps" },
-            w2: { sets: 3, reps: "20", type: "reps" }
-          },
-          {
-            id: "planks",
-            muscle: "Bauch",
-            name: "Planks",
-            intensity: "55%",
-            restSec: 90,
-            restLabel: "01:30",
-            w1: { sets: 3, reps: "30-45 sec.", type: "time" },
-            w2: { sets: 3, reps: "45-60 sec.", type: "time" }
-          },
-          {
-            id: "mobility",
-            muscle: "1x / Woche",
-            name: "Mobility",
-            intensity: "X",
-            restSec: 0,
-            restLabel: "X",
-            w1: { sets: 1, reps: "Sonntag: Mobility", type: "mobility" },
-            w2: { sets: 1, reps: "Sonntag: Mobility", type: "mobility" }
-          }
+          { id: "squat", muscle: "Beine / Po", name: "Kniebeugen (Anfänger: Multipresse)", intensity: "55%", restSec: 90, restLabel: "01:30", w1: { sets: 2, reps: "20", type: "reps" }, w2: { sets: 3, reps: "20", type: "reps" } },
+          { id: "leg_curl", muscle: "Beinbeuger", name: "Beinbeuger Gerät", intensity: "55%", restSec: 90, restLabel: "01:30", w1: { sets: 2, reps: "20", type: "reps" }, w2: { sets: 3, reps: "20", type: "reps" } },
+          { id: "chest_press", muscle: "Brust", name: "Brustpresse", intensity: "55%", restSec: 90, restLabel: "01:30", w1: { sets: 3, reps: "20", type: "reps" }, w2: { sets: 3, reps: "20", type: "reps" } },
+          { id: "lat_pulldown", muscle: "Rücken", name: "Latzug", intensity: "55%", restSec: 90, restLabel: "01:30", w1: { sets: 2, reps: "20", type: "reps" }, w2: { sets: 3, reps: "20", type: "reps" } },
+          { id: "incline_press", muscle: "Brust", name: "Incline Press", intensity: "65%", restSec: 90, restLabel: "01:30", w1: { sets: 2, reps: "15", type: "reps" }, w2: { sets: 3, reps: "15", type: "reps" } },
+          { id: "cable_row", muscle: "Rücken", name: "Kabelrudern", intensity: "55%", restSec: 90, restLabel: "01:30", w1: { sets: 3, reps: "20", type: "reps" }, w2: { sets: 3, reps: "20", type: "reps" } },
+          { id: "hyperextensions", muscle: "unterer Rücken", name: "Hyperextensions", intensity: "55%", restSec: 90, restLabel: "01:30", w1: { sets: 3, reps: "20", type: "reps" }, w2: { sets: 3, reps: "25", type: "reps" } },
+          { id: "lateral_raise", muscle: "Schultern", name: "Seitheben", intensity: "55%", restSec: 90, restLabel: "01:30", w1: { sets: 3, reps: "20", type: "reps" }, w2: { sets: 3, reps: "20", type: "reps" } },
+          { id: "planks", muscle: "Bauch", name: "Planks", intensity: "55%", restSec: 90, restLabel: "01:30", w1: { sets: 3, reps: "30-45 sec.", type: "time" }, w2: { sets: 3, reps: "45-60 sec.", type: "time" } },
+          { id: "mobility", muscle: "1x / Woche", name: "Mobility", intensity: "X", restSec: 0, restLabel: "X", w1: { sets: 1, reps: "Sonntag: Mobility", type: "mobility" }, w2: { sets: 1, reps: "Sonntag: Mobility", type: "mobility" } }
         ]
+      },
+      p1_tag1: {
+        title: "Phase 1 – Tag 1 – Brust / Bizeps",
+        exercises: [
+          { id: "p1_bench", muscle: "Brust", name: "Bankdrücken", intensity: "70%", restSec: 150, restLabel: "02:30", w1: { sets: 4, reps: "8" }, w2: { sets: 4, reps: "8" }, w3: { sets: 4, reps: "8", plusKg: true }, w4: { sets: 4, reps: "8" } },
+          { id: "p1_chinups", muscle: "Bizeps", name: "Chin Ups", intensity: "70%", restSec: 150, restLabel: "02:30", w1: { sets: 4, reps: "8" }, w2: { sets: 4, reps: "8" }, w3: { sets: 4, reps: "8" }, w4: { sets: 4, reps: "8" } },
+          { id: "p1_incline", muscle: "Obere Brust", name: "Schrägbankdrücken", intensity: "70%", restSec: 120, restLabel: "02:00", w1: { sets: 3, reps: "10" }, w2: { sets: 3, reps: "10" }, w3: { sets: 3, reps: "12" }, w4: { sets: 3, reps: "12" } },
+          { id: "p1_flys", muscle: "Brust", name: "Fliegende auf der Bank am Kabelzug", intensity: "60%", restSec: 120, restLabel: "02:00", w1: { sets: 2, reps: "15" }, w2: { sets: 2, reps: "15" }, w3: { sets: 2, reps: "15", plusKg: true }, w4: { sets: 3, reps: "15" } },
+          { id: "p1_spider", muscle: "Bizeps", name: "Spider Curls", intensity: "60%", restSec: 90, restLabel: "01:30", w1: { sets: 2, reps: "15" }, w2: { sets: 2, reps: "15" }, w3: { sets: 3, reps: "15" }, w4: { sets: 3, reps: "15" } },
+          { id: "p1_hammer", muscle: "Brachialis", name: "Hammercurls mit Seil am Kabelzug", intensity: "70%", restSec: 120, restLabel: "02:00", w1: { sets: 2, reps: "10" }, w2: { sets: 2, reps: "10" }, w3: { sets: 3, reps: "10", plusKg: true }, w4: { sets: 3, reps: "10" } }
+        ]
+      },
+      p1_tag2: {
+        title: "Phase 1 – Tag 2 – Beine / Bauch",
+        exercises: [
+          { id: "p1_legpress", muscle: "Beinstrecker", name: "Beinpresse", intensity: "75%", restSec: 150, restLabel: "02:30", w1: { sets: 4, reps: "8" }, w2: { sets: 4, reps: "8" }, w3: { sets: 4, reps: "8", plusKg: true }, w4: { sets: 4, reps: "8" } },
+          { id: "p1_legcurl", muscle: "Beinbeuger", name: "Beinbeuger Gerät", intensity: "70%", restSec: 150, restLabel: "02:30", w1: { sets: 4, reps: "8" }, w2: { sets: 4, reps: "8" }, w3: { sets: 4, reps: "8", plusKg: true }, w4: { sets: 4, reps: "8" } },
+          { id: "p1_lunges", muscle: "Beine / Po", name: "Ausfallschritte an der Multipresse", intensity: "65%", restSec: 120, restLabel: "02:00", w1: { sets: 2, reps: "12" }, w2: { sets: 2, reps: "12" }, w3: { sets: 2, reps: "15" }, w4: { sets: 2, reps: "15" } },
+          { id: "p1_hyper", muscle: "Po / Unterer Rücken", name: "Hyperextensions", intensity: "Körpergewicht", restSec: 90, restLabel: "01:30", w1: { sets: 3, reps: "15" }, w2: { sets: 3, reps: "15" }, w3: { sets: 3, reps: "15" }, w4: { sets: 3, reps: "15" } },
+          { id: "p1_calves", muscle: "Waden", name: "Wadenheben stehend", intensity: "70%", restSec: 120, restLabel: "02:00", w1: { sets: 4, reps: "10" }, w2: { sets: 4, reps: "10" }, w3: { sets: 4, reps: "12" }, w4: { sets: 4, reps: "12" } },
+          { id: "p1_crunches", muscle: "Bauch", name: "Cable Crunches", intensity: "65%", restSec: 120, restLabel: "02:00", w1: { sets: 4, reps: "12" }, w2: { sets: 4, reps: "12" }, w3: { sets: 4, reps: "12", plusKg: true }, w4: { sets: 4, reps: "12" } },
+          { id: "p1_russian", muscle: "Schräger Bauch", name: "Russian Twists", intensity: "X", restSec: 90, restLabel: "01:30", w1: { sets: 3, reps: "15" }, w2: { sets: 3, reps: "15" }, w3: { sets: 4, reps: "15" }, w4: { sets: 4, reps: "15" } }
+        ]
+      },
+      p1_tag3: {
+        title: "Phase 1 – Tag 3 – Rücken / Triceps",
+        exercises: [
+          { id: "p1_lat", muscle: "Rücken", name: "Latzug", intensity: "75%", restSec: 180, restLabel: "03:00", w1: { sets: 4, reps: "6" }, w2: { sets: 4, reps: "6" }, w3: { sets: 4, reps: "6", plusKg: true }, w4: { sets: 4, reps: "6" } },
+          { id: "p1_ohp", muscle: "Schultern", name: "Frontdrücken", intensity: "70%", restSec: 150, restLabel: "02:30", w1: { sets: 4, reps: "8" }, w2: { sets: 4, reps: "8" }, w3: { sets: 4, reps: "8", plusKg: true }, w4: { sets: 4, reps: "8" } },
+          { id: "p1_cablerow", muscle: "Rücken", name: "Kabelrudern", intensity: "70%", restSec: 120, restLabel: "02:00", w1: { sets: 3, reps: "10" }, w2: { sets: 3, reps: "10" }, w3: { sets: 3, reps: "10", plusKg: true }, w4: { sets: 3, reps: "10" } },
+          { id: "p1_kickbacks", muscle: "Triceps", name: "Kickbacks am Kabelzug", intensity: "65%", restSec: 60, restLabel: "01:00 zwischen den Seiten", w1: { sets: 2, reps: "12" }, w2: { sets: 2, reps: "12" }, w3: { sets: 2, reps: "15" }, w4: { sets: 2, reps: "15" } },
+          { id: "p1_dbrow", muscle: "Rücken", name: "Kurzhantelrudern", intensity: "65%", restSec: 60, restLabel: "01:00 zwischen den Seiten", w1: { sets: 2, reps: "12" }, w2: { sets: 2, reps: "12" }, w3: { sets: 3, reps: "12" }, w4: { sets: 3, reps: "12" } },
+          { id: "p1_latraise", muscle: "Schultern", name: "Seitheben", intensity: "60%", restSec: 90, restLabel: "01:30", w1: { sets: 2, reps: "15" }, w2: { sets: 2, reps: "15" }, w3: { sets: 3, reps: "15" }, w4: { sets: 3, reps: "15" } },
+          { id: "p1_dips", muscle: "Triceps", name: "Dips an der Bank", intensity: "Körpergewicht", restSec: 90, restLabel: "01:30", w1: { sets: 3, reps: "Max" }, w2: { sets: 3, reps: "Max" }, w3: { sets: 3, reps: "Max" }, w4: { sets: 3, reps: "Max" } },
+          { id: "p1_revfly", muscle: "Hintere Schultern", name: "Reverse Butterfly Einarmig", intensity: "65%", restSec: 60, restLabel: "01:00 zwischen den Seiten", w1: { sets: 2, reps: "12" }, w2: { sets: 2, reps: "12" }, w3: { sets: 2, reps: "12" }, w4: { sets: 2, reps: "12", plusKg: true } }
+        ]
+      }
+    };
+
+    // Wochenpläne Phase 1 nach Körpertyp (Woche 1 bis 4, jeweils Tag 1 bis 7)
+    const PHASE1_SCHEDULES = {
+      ektomorph: {
+        label: "Ektomorph",
+        weeks: {
+          1: [
+            { day: 1, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" },
+            { day: 2, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" },
+            { day: 3, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+            { day: 4, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+            { day: 5, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" },
+            { day: 6, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" },
+            { day: 7, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" }
+          ],
+          2: [
+            { day: 1, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+            { day: 2, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" },
+            { day: 3, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" },
+            { day: 4, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+            { day: 5, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+            { day: 6, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" },
+            { day: 7, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" }
+          ],
+          3: [
+            { day: 1, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+            { day: 2, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+            { day: 3, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" },
+            { day: 4, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" },
+            { day: 5, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+            { day: 6, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+            { day: 7, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" }
+          ],
+          4: [
+            { day: 1, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" },
+            { day: 2, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+            { day: 3, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+            { day: 4, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" },
+            { day: 5, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" },
+            { day: 6, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+            { day: 7, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Lowcarb" }
+          ]
+        }
+      },
+      mesomorph: {
+        label: "Mesomorph",
+        weeks: {
+          1: [
+            { day: 1, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 8 Minuten", diet: "Lowcarb" },
+            { day: 2, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+            { day: 3, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+            { day: 4, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+            { day: 5, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 8 Minuten", diet: "Lowcarb" },
+            { day: 6, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+            { day: 7, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" }
+          ],
+          2: [
+            { day: 1, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+            { day: 2, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 8 Minuten", diet: "Lowcarb" },
+            { day: 3, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+            { day: 4, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+            { day: 5, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+            { day: 6, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 10 Minuten", diet: "Lowcarb" },
+            { day: 7, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" }
+          ],
+          3: [
+            { day: 1, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+            { day: 2, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+            { day: 3, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 10 Minuten", diet: "Lowcarb" },
+            { day: 4, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+            { day: 5, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+            { day: 6, split: "cardio", train: "", cardio: "LISS 45 Minuten", diet: "Ladetag" },
+            { day: 7, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 10 Minuten", diet: "Lowcarb" }
+          ],
+          4: [
+            { day: 1, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+            { day: 2, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+            { day: 3, split: "cardio", train: "", cardio: "LISS 60 Minuten", diet: "Ladetag" },
+            { day: 4, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 12 Minuten", diet: "Lowcarb" },
+            { day: 5, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+            { day: 6, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+            { day: 7, split: "cardio", train: "", cardio: "HIIT 12 Minuten", diet: "Ladetag" }
+          ]
+        }
+      },
+      endomorph: {
+        label: "Endomorph",
+        weeks: {
+          1: [
+            { day: 1, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 8 Minuten", diet: "Lowcarb" },
+            { day: 2, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+            { day: 3, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+            { day: 4, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Lowcarb" },
+            { day: 5, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 8 Minuten", diet: "Lowcarb" },
+            { day: 6, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+            { day: 7, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Ladetag" }
+          ],
+          2: [
+            { day: 1, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Lowcarb" },
+            { day: 2, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 8 Minuten", diet: "Lowcarb" },
+            { day: 3, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+            { day: 4, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+            { day: 5, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Lowcarb" },
+            { day: 6, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 10 Minuten", diet: "Lowcarb" },
+            { day: 7, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" }
+          ],
+          3: [
+            { day: 1, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+            { day: 2, split: "cardio", train: "", cardio: "LISS 45 Minuten", diet: "Lowcarb" },
+            { day: 3, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 10 Minuten", diet: "Lowcarb" },
+            { day: 4, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+            { day: 5, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+            { day: 6, split: "cardio", train: "", cardio: "LISS 45 Minuten", diet: "Lowcarb" },
+            { day: 7, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 12 Minuten", diet: "Ladetag" }
+          ],
+          4: [
+            { day: 1, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+            { day: 2, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+            { day: 3, split: "cardio", train: "", cardio: "LISS 50 Minuten", diet: "Lowcarb" },
+            { day: 4, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 12 Minuten", diet: "Lowcarb" },
+            { day: 5, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+            { day: 6, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+            { day: 7, split: "cardio", train: "", cardio: "LISS 60 Minuten", diet: "Ladetag" }
+          ]
+        }
       }
     };
 
@@ -955,13 +1248,27 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            program: parsed.program || "12w",
+            phase: parsed.phase || "w1_2",
+            week: parsed.week || 1,
+            bodyType: parsed.bodyType || "mesomorph",
+            split: parsed.split || "tag1",
+            logs: parsed.logs || {},
+            dayChecks: parsed.dayChecks || {}
+          };
+        }
       } catch (e) {}
       return {
         program: "12w",
         phase: "w1_2",
         week: 1,
-        logs: {} // key: `${program}_${phase}_w${week}_${exId}_s${setIdx}` -> { weight, reps, done }
+        bodyType: "mesomorph",
+        split: "tag1",
+        logs: {},
+        dayChecks: {}
       };
     }
 
@@ -979,10 +1286,10 @@
       btnEl.classList.add("active");
     }
 
-    function toggleAccordion() {
-      const acc = document.getElementById("infoAccordion");
+    function toggleSimpleAccordion(accId, arrowId) {
+      const acc = document.getElementById(accId);
       acc.classList.toggle("open");
-      document.getElementById("accArrow").textContent = acc.classList.contains("open") ? "▲" : "▼";
+      document.getElementById(arrowId).textContent = acc.classList.contains("open") ? "▲" : "▼";
     }
 
     function changeProgram() {
@@ -991,29 +1298,141 @@
       renderWorkout();
     }
 
-    function setWeek(weekNum) {
-      appState.week = weekNum;
-      document.getElementById("btn-w1").classList.toggle("active", weekNum === 1);
-      document.getElementById("btn-w2").classList.toggle("active", weekNum === 2);
+    function changePhase() {
+      appState.phase = document.getElementById("phaseSelect").value;
+      const maxWeek = appState.phase === "w1_2" ? 2 : 4;
+      if (appState.week > maxWeek) appState.week = 1;
       saveState();
+      syncControlsUI();
       renderWorkout();
     }
 
+    function setBodyType(bt) {
+      appState.bodyType = bt;
+      saveState();
+      syncControlsUI();
+      renderWorkout();
+    }
+
+    function setWeek(weekNum) {
+      appState.week = weekNum;
+      saveState();
+      syncControlsUI();
+      renderWorkout();
+    }
+
+    function setSplit(splitKey) {
+      appState.split = splitKey;
+      saveState();
+      syncControlsUI();
+      renderWorkout();
+    }
+
+    function syncControlsUI() {
+      document.getElementById("programSelect").value = appState.program;
+      document.getElementById("phaseSelect").value = appState.phase;
+
+      const isP1 = appState.phase === "p1";
+      document.getElementById("bodyTypeWrap").style.display = isP1 ? "block" : "none";
+      document.getElementById("weekScheduleAccordion").style.display = isP1 ? "block" : "none";
+      document.getElementById("splitTabsWrap").style.display = isP1 ? "grid" : "none";
+      document.getElementById("infoAccordion").style.display = isP1 ? "none" : "block";
+
+      // Body Type buttons
+      ["ektomorph", "mesomorph", "endomorph"].forEach(bt => {
+        const el = document.getElementById("bt-" + bt);
+        if (el) el.classList.toggle("active", appState.bodyType === bt);
+      });
+
+      // Week buttons
+      const weekGrid = document.getElementById("weekSelectorGrid");
+      const totalWeeks = isP1 ? 4 : 2;
+      weekGrid.className = "segmented " + (isP1 ? "cols-4" : "");
+      let weekBtnsHtml = "";
+      for (let w = 1; w <= totalWeeks; w++) {
+        weekBtnsHtml += `<button class="seg-btn ${appState.week === w ? 'active' : ''}" onclick="setWeek(${w})">Woche ${w}</button>`;
+      }
+      weekGrid.innerHTML = weekBtnsHtml;
+
+      // Split tabs
+      ["tag1", "tag2", "tag3", "cardio"].forEach(sp => {
+        const el = document.getElementById("split-" + sp);
+        if (el) el.classList.toggle("active", appState.split === sp);
+      });
+    }
+
     // ==========================================
-    // RENDER WORKOUT
+    // RENDER 7-DAY SCHEDULE (PHASE 1)
+    // ==========================================
+    function renderPhase1WeekSchedule() {
+      const schedObj = PHASE1_SCHEDULES[appState.bodyType];
+      const days = schedObj.weeks[appState.week] || [];
+      document.getElementById("weekScheduleTitle").textContent =
+        `📅 Wochenplan ${schedObj.label} – Woche ${appState.week} (Tag 1–7)`;
+
+      const container = document.getElementById("weekDaysContainer");
+      container.innerHTML = days.map(d => {
+        const checkKey = `${appState.program}_p1_${appState.bodyType}_w${appState.week}_d${d.day}`;
+        const isDone = !!appState.dayChecks[checkKey];
+        const dietClass = d.diet === "Ladetag" ? "diet-ladetag" : "diet-lowcarb";
+
+        let tasksHtml = "";
+        if (d.train) {
+          tasksHtml += `<span class="day-train-link" onclick="jumpToSplit('${d.split}')">🏋️ ${d.train}</span>`;
+        }
+        if (d.cardio) {
+          tasksHtml += `<span class="day-cardio-text" style="cursor:pointer;" onclick="jumpToSplit('cardio')">🏃 ${d.cardio}</span>`;
+        }
+
+        return `
+          <div class="day-row ${isDone ? 'day-done' : ''}">
+            <span class="day-badge">Tag ${d.day}</span>
+            <div class="day-tasks">${tasksHtml}</div>
+            <span class="diet-pill ${dietClass}">${d.diet}</span>
+            <button class="check-btn" onclick="toggleDayCheck('${checkKey}')">✓</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleDayCheck(key) {
+      appState.dayChecks[key] = !appState.dayChecks[key];
+      saveState();
+      renderPhase1WeekSchedule();
+    }
+
+    function jumpToSplit(splitKey) {
+      setSplit(splitKey);
+      document.getElementById("exerciseContainer").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // ==========================================
+    // RENDER WORKOUT OR CARDIO
     // ==========================================
     function renderWorkout() {
-      const phaseKey = document.getElementById("phaseSelect").value;
-      appState.phase = phaseKey;
-      const phase = TRAINING_DATA[phaseKey];
       const container = document.getElementById("exerciseContainer");
-      container.innerHTML = "";
+      const progressWrap = document.getElementById("progressWrap");
 
+      if (appState.phase === "p1") {
+        renderPhase1WeekSchedule();
+        if (appState.split === "cardio") {
+          progressWrap.style.display = "none";
+          renderPhase1Cardio(container);
+          return;
+        }
+      }
+
+      progressWrap.style.display = "flex";
+      const splitKey = appState.phase === "w1_2" ? "w1_2" : `p1_${appState.split}`;
+      const splitData = WORKOUT_SPLITS[splitKey];
+      const weekKey = "w" + appState.week;
+
+      container.innerHTML = "";
       let totalSets = 0;
       let doneSets = 0;
 
-      phase.exercises.forEach(ex => {
-        const spec = appState.week === 1 ? ex.w1 : ex.w2;
+      splitData.exercises.forEach(ex => {
+        const spec = ex[weekKey] || ex.w1;
         const card = document.createElement("div");
         card.className = "exercise-card";
 
@@ -1022,13 +1441,13 @@
 
         if (spec.type === "mobility") {
           totalSets += 1;
-          const logKey = `${appState.program}_${phaseKey}_w${appState.week}_${ex.id}_s0`;
+          const logKey = `${appState.program}_${appState.phase}_w${appState.week}_${ex.id}_s0`;
           const entry = appState.logs[logKey] || { done: false };
           if (entry.done) doneSets += 1;
           else allDoneForEx = false;
 
           setsHtml = `
-            <div class="mobility-note ${entry.done ? 'done' : ''}" style="${entry.done ? 'background: var(--success-soft); border: 1px solid rgba(16,185,129,0.35);' : ''}">
+            <div class="mobility-note" style="${entry.done ? 'background: var(--success-soft); border: 1px solid rgba(16,185,129,0.35);' : ''}">
               <span><strong>${spec.reps}</strong> (1x pro Woche)</span>
               <button class="check-btn" style="${entry.done ? 'background: var(--success); border-color: var(--success); color: #071b13;' : ''}" onclick="toggleSetDone('${logKey}')">✓</button>
             </div>
@@ -1037,7 +1456,7 @@
           setsHtml = `<div class="sets-list">`;
           for (let i = 0; i < spec.sets; i++) {
             totalSets += 1;
-            const logKey = `${appState.program}_${phaseKey}_w${appState.week}_${ex.id}_s${i}`;
+            const logKey = `${appState.program}_${appState.phase}_w${appState.week}_${ex.id}_s${i}`;
             const entry = appState.logs[logKey] || { weight: "", reps: "", done: false };
             if (entry.done) doneSets += 1;
             else allDoneForEx = false;
@@ -1045,7 +1464,7 @@
             const secondPlaceholder = spec.type === "time" ? "Sek." : `Ziel: ${spec.reps}`;
 
             setsHtml += `
-              <div class="set-row ${entry.done ? 'done' : ''}" id="row_${logKey}">
+              <div class="set-row ${entry.done ? 'done' : ''}">
                 <span class="set-num">Satz ${i + 1}</span>
                 <input class="set-input" type="number" inputmode="decimal" placeholder="kg" value="${entry.weight || ''}" onchange="updateSetInput('${logKey}', 'weight', this.value)" />
                 <input class="set-input" type="text" placeholder="${secondPlaceholder}" value="${entry.reps || ''}" onchange="updateSetInput('${logKey}', 'reps', this.value)" />
@@ -1062,18 +1481,25 @@
           ? `<button class="timer-trigger" onclick="startTimer(${ex.restSec}, '${ex.name.replace(/'/g, "\\'")}')">⏱ ${ex.restLabel}</button>`
           : "";
 
+        const plusKgBadge = spec.plusKg
+          ? `<span class="plus-kg-tag">⚡ + Kg steigern</span>`
+          : "";
+
         const metaHtml = spec.type === "mobility"
           ? `<div class="ex-meta"><span class="meta-badge">Zeitpunkt: <strong>${spec.reps}</strong></span></div>`
           : `<div class="ex-meta">
-               <span class="meta-badge">Ziel: <strong>${spec.sets} × ${spec.reps}</strong></span>
-               <span class="meta-badge">Intensität: <strong>${ex.intensity} 1RM</strong></span>
+               <span class="meta-badge">Ziel: <strong>${spec.sets} × ${spec.reps}${spec.plusKg ? ' + Kg' : ''}</strong></span>
+               <span class="meta-badge">Intensität: <strong>${ex.intensity}${ex.intensity.includes('%') ? ' 1RM' : ''}</strong></span>
                <span class="meta-badge">Pause: <strong>${ex.restLabel}</strong></span>
              </div>`;
 
         card.innerHTML = `
           <div class="ex-top">
             <div>
-              <span class="muscle-tag">${ex.muscle}</span>
+              <div class="tag-row">
+                <span class="muscle-tag">${ex.muscle}</span>
+                ${plusKgBadge}
+              </div>
               <div class="ex-title">${ex.name}</div>
             </div>
             ${timerBtnHtml}
@@ -1085,10 +1511,57 @@
         container.appendChild(card);
       });
 
-      // Update Progress
       document.getElementById("progressText").textContent = `${doneSets} / ${totalSets} Sätze`;
       const pct = totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0;
       document.getElementById("progressFill").style.width = pct + "%";
+    }
+
+    function renderPhase1Cardio(container) {
+      const schedObj = PHASE1_SCHEDULES[appState.bodyType];
+      const days = schedObj.weeks[appState.week] || [];
+      const cardioDays = days.filter(d => d.cardio);
+
+      const plannedHtml = cardioDays.length
+        ? cardioDays.map(d => `<span class="meta-badge">Tag ${d.day}: <strong>${d.cardio}</strong></span>`).join("")
+        : `<span class="meta-badge">Keine Cardio-Einheit in dieser Woche</span>`;
+
+      container.innerHTML = `
+        <div class="exercise-card">
+          <div class="tag-row"><span class="muscle-tag">Dein Plan – Woche ${appState.week} (${schedObj.label})</span></div>
+          <div class="ex-title" style="margin-bottom: 10px;">Geplante Cardio-Einheiten</div>
+          <div class="ex-meta">${plannedHtml}</div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="tag-row"><span class="muscle-tag">LISS Cardio</span></div>
+          <div class="ex-title" style="margin-bottom: 8px;">Crosstrainer oder zügiger Spaziergang</div>
+          <div class="ex-meta">
+            <span class="meta-badge">Intensität: <strong>70% Hf Max</strong></span>
+            <span class="meta-badge">Pause: <strong>Durchgehend (X)</strong></span>
+            <span class="meta-badge">Dauer: <strong>Siehe Wochenplan</strong></span>
+          </div>
+        </div>
+
+        <div class="exercise-card">
+          <div class="tag-row"><span class="muscle-tag">HIIT Intervalltraining</span></div>
+          <div class="ex-title" style="margin-bottom: 8px;">Crosstrainer (10 Sek. Vollgas / 50 Sek. langsam)</div>
+          <div class="ex-meta">
+            <span class="meta-badge">Belastung: <strong>10 Sec. Vollgas</strong></span>
+            <span class="meta-badge">Erholung: <strong>50 Sec. langsam</strong></span>
+            <span class="meta-badge">Dauer: <strong>Siehe Wochenplan</strong></span>
+          </div>
+
+          <div class="hiit-box">
+            <div style="font-size: 13px; font-weight: 700;">⏱ Integrierter HIIT-Intervall-Timer starten:</div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Wechselt automatisch jede Minute zwischen 10s Vollgas & 50s langsam mit Signalton.</div>
+            <div class="hiit-btns">
+              <button class="hiit-start-btn" onclick="startHiitTimer(8)">8 Min. (8 Runden)</button>
+              <button class="hiit-start-btn" onclick="startHiitTimer(10)">10 Min. (10 Runden)</button>
+              <button class="hiit-start-btn" onclick="startHiitTimer(12)">12 Min. (12 Runden)</button>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function updateSetInput(logKey, field, val) {
@@ -1121,24 +1594,25 @@
     }
 
     // ==========================================
-    // REST TIMER + BEEP
+    // REST TIMER & HIIT INTERVAL TIMER
     // ==========================================
     let timerInterval = null;
     let remainingSec = 0;
     let timerPaused = false;
+    let isHiitMode = false;
 
-    function playBeep() {
+    function playBeep(freq = 880, duration = 0.35) {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = "sine";
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.22, ctx.currentTime);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
-        osc.stop(ctx.currentTime + 0.35);
+        osc.stop(ctx.currentTime + duration);
       } catch (e) {}
     }
 
@@ -1150,11 +1624,15 @@
 
     function startTimer(seconds, label = "Satzpause") {
       clearInterval(timerInterval);
+      isHiitMode = false;
       remainingSec = seconds;
       timerPaused = false;
+      const bar = document.getElementById("timerBar");
+      bar.className = "timer-bar visible";
+      document.getElementById("btnMinus15").style.display = "inline-block";
+      document.getElementById("btnPlus15").style.display = "inline-block";
       document.getElementById("timerExName").textContent = label;
       document.getElementById("timerToggleBtn").textContent = "Pause";
-      document.getElementById("timerBar").classList.add("visible");
       updateTimerDisplay();
 
       timerInterval = setInterval(() => {
@@ -1163,9 +1641,56 @@
           updateTimerDisplay();
           if (remainingSec <= 0) {
             clearInterval(timerInterval);
-            playBeep();
+            playBeep(880, 0.4);
             document.getElementById("timerDisplay").textContent = "WEITER!";
             setTimeout(() => stopTimer(), 3000);
+          }
+        }
+      }, 1000);
+    }
+
+    function startHiitTimer(minutes) {
+      clearInterval(timerInterval);
+      isHiitMode = true;
+      const totalDuration = minutes * 60;
+      remainingSec = totalDuration;
+      timerPaused = false;
+
+      const bar = document.getElementById("timerBar");
+      document.getElementById("btnMinus15").style.display = "none";
+      document.getElementById("btnPlus15").style.display = "none";
+      document.getElementById("timerToggleBtn").textContent = "Pause";
+
+      function updateHiitState() {
+        const elapsed = totalDuration - remainingSec;
+        const round = Math.floor(elapsed / 60) + 1;
+        const secInMinute = elapsed % 60;
+        const isSprint = secInMinute < 10;
+        const phaseRemaining = isSprint ? (10 - secInMinute) : (60 - secInMinute);
+
+        if (secInMinute === 0 && remainingSec > 0) playBeep(1046, 0.35);
+        if (secInMinute === 10 && remainingSec > 0) playBeep(660, 0.3);
+
+        bar.className = "timer-bar visible " + (isSprint ? "hiit-sprint" : "hiit-recover");
+        document.getElementById("timerExName").textContent =
+          `HIIT Runde ${round}/${minutes} • ${isSprint ? '🔥 10s VOLLGAS' : '😮‍💨 50s LANGSAM'} (${phaseRemaining}s)`;
+        document.getElementById("timerDisplay").textContent = formatTime(remainingSec);
+      }
+
+      updateHiitState();
+
+      timerInterval = setInterval(() => {
+        if (!timerPaused) {
+          remainingSec--;
+          if (remainingSec <= 0) {
+            clearInterval(timerInterval);
+            playBeep(880, 0.6);
+            bar.className = "timer-bar visible";
+            document.getElementById("timerExName").textContent = "HIIT abgeschlossen!";
+            document.getElementById("timerDisplay").textContent = "FERTIG!";
+            setTimeout(() => stopTimer(), 4000);
+          } else {
+            updateHiitState();
           }
         }
       }, 1000);
@@ -1176,6 +1701,7 @@
     }
 
     function adjustTimer(delta) {
+      if (isHiitMode) return;
       remainingSec = Math.max(5, remainingSec + delta);
       updateTimerDisplay();
     }
@@ -1187,7 +1713,8 @@
 
     function stopTimer() {
       clearInterval(timerInterval);
-      document.getElementById("timerBar").classList.remove("visible");
+      const bar = document.getElementById("timerBar");
+      bar.className = "timer-bar";
     }
 
     // ==========================================
@@ -1198,33 +1725,32 @@
       const r = parseInt(document.getElementById("calcReps").value, 10);
       const grid = document.getElementById("pctGrid");
       const percentages = [
-        { pct: 55, note: "Woche 1–2 Standard", hi: true },
-        { pct: 65, note: "Incline Press", hi: true },
-        { pct: 60, note: "" },
-        { pct: 70, note: "" },
-        { pct: 75, note: "" },
-        { pct: 80, note: "" },
-        { pct: 85, note: "" },
-        { pct: 90, note: "" }
+        { pct: 55, note: "Woche 1–2", hi: true },
+        { pct: 60, note: "Phase 1 Iso", hi: true },
+        { pct: 65, note: "Phase 1 / Incline", hi: true },
+        { pct: 70, note: "Phase 1 Basis", hi: true },
+        { pct: 75, note: "Beinpresse / Lat", hi: true },
+        { pct: 80, note: "", hi: false },
+        { pct: 85, note: "", hi: false },
+        { pct: 90, note: "", hi: false }
       ];
 
       if (!w || !r || w <= 0 || r <= 0) {
         document.getElementById("rmOutput").textContent = "0 kg";
         grid.innerHTML = percentages.map(p => `
           <div class="pct-item ${p.hi ? 'highlight' : ''}">
-            <span class="pct-label">${p.pct}% ${p.note ? '(' + p.note + ')' : ''}</span>
+            <span class="pct-label">${p.pct}% ${p.note ? '<br><small>' + p.note + '</small>' : ''}</span>
             <span class="pct-val">– kg</span>
           </div>
         `).join("");
         return;
       }
 
-      // Epley-Formel für 1RM
       const oneRM = r === 1 ? w : w * (1 + r / 30);
       document.getElementById("rmOutput").textContent = (Math.round(oneRM * 10) / 10) + " kg";
 
       grid.innerHTML = percentages.map(p => {
-        const target = Math.round((oneRM * (p.pct / 100)) * 2) / 2; // auf 0,5 kg gerundet
+        const target = Math.round((oneRM * (p.pct / 100)) * 2) / 2;
         return `
           <div class="pct-item ${p.hi ? 'highlight' : ''}">
             <span class="pct-label">${p.pct}% ${p.note ? '<br><small>' + p.note + '</small>' : ''}</span>
@@ -1239,7 +1765,21 @@
     // ==========================================
     function renderLexicon() {
       const list = document.getElementById("exerciseLexicon");
-      list.innerHTML = TRAINING_DATA.w1_2.exercises.map(ex => `
+      const allExercises = [
+        ...WORKOUT_SPLITS.w1_2.exercises,
+        ...WORKOUT_SPLITS.p1_tag1.exercises,
+        ...WORKOUT_SPLITS.p1_tag2.exercises,
+        ...WORKOUT_SPLITS.p1_tag3.exercises
+      ];
+
+      const seen = new Set();
+      const unique = allExercises.filter(ex => {
+        if (ex.id === "mobility" || seen.has(ex.name)) return false;
+        seen.add(ex.name);
+        return true;
+      });
+
+      list.innerHTML = unique.map(ex => `
         <div class="exercise-card" style="padding: 12px;">
           <span class="muscle-tag">${ex.muscle}</span>
           <div class="ex-title" style="font-size: 15px;">${ex.name}</div>
@@ -1281,7 +1821,8 @@
           if (imported && imported.logs) {
             appState = imported;
             saveState();
-            setWeek(appState.week || 1);
+            syncControlsUI();
+            renderWorkout();
             closeBackupModal();
             alert("Backup erfolgreich geladen!");
           }
@@ -1293,8 +1834,8 @@
     }
 
     // INIT
-    document.getElementById("programSelect").value = appState.program || "12w";
-    setWeek(appState.week || 1);
+    syncControlsUI();
+    renderWorkout();
     calculate1RM();
     renderLexicon();
   </script>
