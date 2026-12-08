@@ -1848,7 +1848,8 @@ if (window.PHASE3_SPLITS) Object.assign(WORKOUT_SPLITS, window.PHASE3_SPLITS);
         { key: "tag5", sub: "Tag 5", label: "Arme / Bauch" },
         { key: "cardio", sub: "Ausdauer", label: "Cardio" }
       ]
-    };
+    };if (window.PHASE3_SPLITS) Object.assign(WORKOUT_SPLITS, window.PHASE3_SPLITS);
+    if (window.PHASE3_SCHEDULE) PHASE_SCHEDULES.p3 = window.PHASE3_SCHEDULE;
     // ==========================================
     // STATE & LOCALSTORAGE
     // ==========================================
