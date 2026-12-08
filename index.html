@@ -172,13 +172,22 @@
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 8px 6px;
+      padding: 8px 4px;
       font-size: 13px;
       font-weight: 700;
       border-radius: 8px;
       cursor: pointer;
       transition: 0.15s ease;
       text-align: center;
+      line-height: 1.2;
+    }
+
+    .seg-btn small {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.75;
+      margin-top: 2px;
     }
 
     .seg-btn.active {
@@ -337,6 +346,12 @@
     .day-cardio-text {
       color: #c4c4d0;
       font-size: 12px;
+    }
+
+    .day-rest-text {
+      color: var(--text-muted);
+      font-size: 12px;
+      font-style: italic;
     }
 
     .diet-pill {
@@ -556,7 +571,7 @@
       align-items: center;
     }
 
-    /* HIIT Widget */
+    /* HIIT & Tabata Widget */
     .hiit-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -567,9 +582,18 @@
 
     .hiit-btns {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-top: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .hiit-btns.cols-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .hiit-btns.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     .hiit-start-btn {
@@ -687,7 +711,7 @@
       margin-bottom: 6px;
     }
 
-    /* Sticky Rest & HIIT Timer Bar */
+    /* Sticky Rest & Interval Timer Bar */
     .timer-bar {
       position: fixed;
       bottom: 66px;
@@ -879,13 +903,14 @@
             <select id="phaseSelect" onchange="changePhase()">
               <option value="w1_2">Woche 1 – 2 (Kraftausdauer)</option>
               <option value="p1">Phase 1 (Woche 1 – 4)</option>
+              <option value="p2">Phase 2 (Woche 5 – 8)</option>
             </select>
           </div>
         </div>
 
-        <!-- Body Type Selector (visible in Phase 1) -->
+        <!-- Body Type Selector (visible in Phase 1 & Phase 2) -->
         <div id="bodyTypeWrap" style="display:none; margin-bottom: 12px;">
-          <label class="small-label">Körpertyp (Wochenplan & Cardio/Ernährung)</label>
+          <label class="small-label">Körpertyp (Wochenplan & Cardio)</label>
           <div class="segmented cols-3">
             <button class="seg-btn" id="bt-ektomorph" onclick="setBodyType('ektomorph')">Ektomorph</button>
             <button class="seg-btn" id="bt-mesomorph" onclick="setBodyType('mesomorph')">Mesomorph</button>
@@ -897,7 +922,7 @@
         <div class="segmented" id="weekSelectorGrid"></div>
       </div>
 
-      <!-- Phase 1: 7-Day Weekly Schedule Accordion -->
+      <!-- 7-Day Weekly Schedule Accordion (Phase 1 & 2) -->
       <div class="info-accordion open" id="weekScheduleAccordion" style="display:none;">
         <button class="info-header" onclick="toggleSimpleAccordion('weekScheduleAccordion', 'schedArrow')">
           <span id="weekScheduleTitle">📅 Wochenplan (Tag 1 – 7)</span>
@@ -908,19 +933,19 @@
         </div>
       </div>
 
-      <!-- Phase 1: Split Selector Tabs -->
+      <!-- Split Selector Tabs (Phase 1 & 2) -->
       <div class="split-tabs" id="splitTabsWrap" style="display:none;">
         <button class="split-tab" id="split-tag1" onclick="setSplit('tag1')">
-          <small>Tag 1</small>Brust / Bizeps
+          <small>Tag 1</small><span id="splitLabel1">Brust / Bizeps</span>
         </button>
         <button class="split-tab" id="split-tag2" onclick="setSplit('tag2')">
-          <small>Tag 2</small>Beine / Bauch
+          <small>Tag 2</small><span id="splitLabel2">Beine / Bauch</span>
         </button>
         <button class="split-tab" id="split-tag3" onclick="setSplit('tag3')">
-          <small>Tag 3</small>Rücken / Triceps
+          <small>Tag 3</small><span id="splitLabel3">Rücken / Triceps</span>
         </button>
         <button class="split-tab" id="split-cardio" onclick="setSplit('cardio')">
-          <small>Ausdauer</small>Cardio (LISS/HIIT)
+          <small>Ausdauer</small><span id="splitLabel4">Cardio</span>
         </button>
       </div>
 
@@ -985,7 +1010,7 @@
     <section id="view-exercises" class="view">
       <div class="calc-card">
         <h2>Übungsübersicht</h2>
-        <p class="calc-desc">Alle Übungen aus Woche 1–2 und Phase 1. Sobald Du die Übungserklärungen aus dem PDF schickst, hinterlege ich hier die Schritt-für-Schritt-Anleitungen.</p>
+        <p class="calc-desc">Alle Übungen aus Woche 1–2, Phase 1 und Phase 2. Sobald Du die Übungserklärungen aus dem PDF schickst, hinterlege ich hier die Schritt-für-Schritt-Anleitungen.</p>
         <div id="exerciseLexicon"></div>
       </div>
     </section>
@@ -996,7 +1021,7 @@
         <h2>Ernährung & Rezepte</h2>
         <p class="calc-desc">
           <strong>Woche 1–2:</strong> Haltungskalorien nach Tabelle „Deload“.<br/>
-          <strong>Phase 1:</strong> Wechsel zwischen <strong>Lowcarb</strong> und <strong>Ladetagen</strong> gemäß Deinem Körpertyp-Wochenplan (Ektomorph / Mesomorph / Endomorph).
+          <strong>Phase 1:</strong> Wechsel zwischen <strong>Lowcarb</strong> und <strong>Ladetagen</strong> gemäß Deinem Körpertyp-Wochenplan.
         </p>
         <div class="placeholder-card">
           <h3>Rezepte & Mahlzeitenplan</h3>
@@ -1006,7 +1031,7 @@
     </section>
   </main>
 
-  <!-- FLOATING REST & HIIT TIMER -->
+  <!-- FLOATING REST & INTERVAL TIMER -->
   <div class="timer-bar" id="timerBar">
     <div>
       <span class="timer-label" id="timerExName">Satzpause</span>
@@ -1058,6 +1083,11 @@
     // ==========================================
     // PROGRAMMDATEN (3.0 REVOLUTION)
     // ==========================================
+    const SPLIT_LABELS = {
+      p1: { tag1: "Brust / Bizeps", tag2: "Beine / Bauch", tag3: "Rücken / Triceps", cardio: "Cardio (LISS/HIIT)" },
+      p2: { tag1: "Pull", tag2: "Beine / Bauch", tag3: "Push", cardio: "Cardio (HIIT/Tabata)" }
+    };
+
     const WORKOUT_SPLITS = {
       w1_2: {
         title: "Woche 1 – 2 (Kraftausdauer)",
@@ -1074,167 +1104,334 @@
           { id: "mobility", muscle: "1x / Woche", name: "Mobility", intensity: "X", restSec: 0, restLabel: "X", w1: { sets: 1, reps: "Sonntag: Mobility", type: "mobility" }, w2: { sets: 1, reps: "Sonntag: Mobility", type: "mobility" } }
         ]
       },
+      // PHASE 1 (Woche 1-4)
       p1_tag1: {
         title: "Phase 1 – Tag 1 – Brust / Bizeps",
         exercises: [
-          { id: "p1_bench", muscle: "Brust", name: "Bankdrücken", intensity: "70%", restSec: 150, restLabel: "02:30", w1: { sets: 4, reps: "8" }, w2: { sets: 4, reps: "8" }, w3: { sets: 4, reps: "8", plusKg: true }, w4: { sets: 4, reps: "8" } },
+          { id: "p1_bench", muscle: "Brust", name: "Bankdrücken", intensity: "70%", restSec: 150, restLabel: "02:30", w1: { sets: 4, reps: "8" }, w2: { sets: 4, reps: "8" }, w3: { sets: 4, reps: "8", plusKg: "+ Kg" }, w4: { sets: 4, reps: "8" } },
           { id: "p1_chinups", muscle: "Bizeps", name: "Chin Ups", intensity: "70%", restSec: 150, restLabel: "02:30", w1: { sets: 4, reps: "8" }, w2: { sets: 4, reps: "8" }, w3: { sets: 4, reps: "8" }, w4: { sets: 4, reps: "8" } },
           { id: "p1_incline", muscle: "Obere Brust", name: "Schrägbankdrücken", intensity: "70%", restSec: 120, restLabel: "02:00", w1: { sets: 3, reps: "10" }, w2: { sets: 3, reps: "10" }, w3: { sets: 3, reps: "12" }, w4: { sets: 3, reps: "12" } },
-          { id: "p1_flys", muscle: "Brust", name: "Fliegende auf der Bank am Kabelzug", intensity: "60%", restSec: 120, restLabel: "02:00", w1: { sets: 2, reps: "15" }, w2: { sets: 2, reps: "15" }, w3: { sets: 2, reps: "15", plusKg: true }, w4: { sets: 3, reps: "15" } },
+          { id: "p1_flys", muscle: "Brust", name: "Fliegende auf der Bank am Kabelzug", intensity: "60%", restSec: 120, restLabel: "02:00", w1: { sets: 2, reps: "15" }, w2: { sets: 2, reps: "15" }, w3: { sets: 2, reps: "15", plusKg: "+ Kg" }, w4: { sets: 3, reps: "15" } },
           { id: "p1_spider", muscle: "Bizeps", name: "Spider Curls", intensity: "60%", restSec: 90, restLabel: "01:30", w1: { sets: 2, reps: "15" }, w2: { sets: 2, reps: "15" }, w3: { sets: 3, reps: "15" }, w4: { sets: 3, reps: "15" } },
-          { id: "p1_hammer", muscle: "Brachialis", name: "Hammercurls mit Seil am Kabelzug", intensity: "70%", restSec: 120, restLabel: "02:00", w1: { sets: 2, reps: "10" }, w2: { sets: 2, reps: "10" }, w3: { sets: 3, reps: "10", plusKg: true }, w4: { sets: 3, reps: "10" } }
+          { id: "p1_hammer", muscle: "Brachialis", name: "Hammercurls mit Seil am Kabelzug", intensity: "70%", restSec: 120, restLabel: "02:00", w1: { sets: 2, reps: "10" }, w2: { sets: 2, reps: "10" }, w3: { sets: 3, reps: "10", plusKg: "+ Kg" }, w4: { sets: 3, reps: "10" } }
         ]
       },
       p1_tag2: {
         title: "Phase 1 – Tag 2 – Beine / Bauch",
         exercises: [
-          { id: "p1_legpress", muscle: "Beinstrecker", name: "Beinpresse", intensity: "75%", restSec: 150, restLabel: "02:30", w1: { sets: 4, reps: "8" }, w2: { sets: 4, reps: "8" }, w3: { sets: 4, reps: "8", plusKg: true }, w4: { sets: 4, reps: "8" } },
-          { id: "p1_legcurl", muscle: "Beinbeuger", name: "Beinbeuger Gerät", intensity: "70%", restSec: 150, restLabel: "02:30", w1: { sets: 4, reps: "8" }, w2: { sets: 4, reps: "8" }, w3: { sets: 4, reps: "8", plusKg: true }, w4: { sets: 4, reps: "8" } },
+          { id: "p1_legpress", muscle: "Beinstrecker", name: "Beinpresse", intensity: "75%", restSec: 150, restLabel: "02:30", w1: { sets: 4, reps: "8" }, w2: { sets: 4, reps: "8" }, w3: { sets: 4, reps: "8", plusKg: "+ Kg" }, w4: { sets: 4, reps: "8" } },
+          { id: "p1_legcurl", muscle: "Beinbeuger", name: "Beinbeuger Gerät", intensity: "70%", restSec: 150, restLabel: "02:30", w1: { sets: 4, reps: "8" }, w2: { sets: 4, reps: "8" }, w3: { sets: 4, reps: "8", plusKg: "+ Kg" }, w4: { sets: 4, reps: "8" } },
           { id: "p1_lunges", muscle: "Beine / Po", name: "Ausfallschritte an der Multipresse", intensity: "65%", restSec: 120, restLabel: "02:00", w1: { sets: 2, reps: "12" }, w2: { sets: 2, reps: "12" }, w3: { sets: 2, reps: "15" }, w4: { sets: 2, reps: "15" } },
           { id: "p1_hyper", muscle: "Po / Unterer Rücken", name: "Hyperextensions", intensity: "Körpergewicht", restSec: 90, restLabel: "01:30", w1: { sets: 3, reps: "15" }, w2: { sets: 3, reps: "15" }, w3: { sets: 3, reps: "15" }, w4: { sets: 3, reps: "15" } },
           { id: "p1_calves", muscle: "Waden", name: "Wadenheben stehend", intensity: "70%", restSec: 120, restLabel: "02:00", w1: { sets: 4, reps: "10" }, w2: { sets: 4, reps: "10" }, w3: { sets: 4, reps: "12" }, w4: { sets: 4, reps: "12" } },
-          { id: "p1_crunches", muscle: "Bauch", name: "Cable Crunches", intensity: "65%", restSec: 120, restLabel: "02:00", w1: { sets: 4, reps: "12" }, w2: { sets: 4, reps: "12" }, w3: { sets: 4, reps: "12", plusKg: true }, w4: { sets: 4, reps: "12" } },
+          { id: "p1_crunches", muscle: "Bauch", name: "Cable Crunches", intensity: "65%", restSec: 120, restLabel: "02:00", w1: { sets: 4, reps: "12" }, w2: { sets: 4, reps: "12" }, w3: { sets: 4, reps: "12", plusKg: "+ Kg" }, w4: { sets: 4, reps: "12" } },
           { id: "p1_russian", muscle: "Schräger Bauch", name: "Russian Twists", intensity: "X", restSec: 90, restLabel: "01:30", w1: { sets: 3, reps: "15" }, w2: { sets: 3, reps: "15" }, w3: { sets: 4, reps: "15" }, w4: { sets: 4, reps: "15" } }
         ]
       },
       p1_tag3: {
         title: "Phase 1 – Tag 3 – Rücken / Triceps",
         exercises: [
-          { id: "p1_lat", muscle: "Rücken", name: "Latzug", intensity: "75%", restSec: 180, restLabel: "03:00", w1: { sets: 4, reps: "6" }, w2: { sets: 4, reps: "6" }, w3: { sets: 4, reps: "6", plusKg: true }, w4: { sets: 4, reps: "6" } },
-          { id: "p1_ohp", muscle: "Schultern", name: "Frontdrücken", intensity: "70%", restSec: 150, restLabel: "02:30", w1: { sets: 4, reps: "8" }, w2: { sets: 4, reps: "8" }, w3: { sets: 4, reps: "8", plusKg: true }, w4: { sets: 4, reps: "8" } },
-          { id: "p1_cablerow", muscle: "Rücken", name: "Kabelrudern", intensity: "70%", restSec: 120, restLabel: "02:00", w1: { sets: 3, reps: "10" }, w2: { sets: 3, reps: "10" }, w3: { sets: 3, reps: "10", plusKg: true }, w4: { sets: 3, reps: "10" } },
+          { id: "p1_lat", muscle: "Rücken", name: "Latzug", intensity: "75%", restSec: 180, restLabel: "03:00", w1: { sets: 4, reps: "6" }, w2: { sets: 4, reps: "6" }, w3: { sets: 4, reps: "6", plusKg: "+ Kg" }, w4: { sets: 4, reps: "6" } },
+          { id: "p1_ohp", muscle: "Schultern", name: "Frontdrücken", intensity: "70%", restSec: 150, restLabel: "02:30", w1: { sets: 4, reps: "8" }, w2: { sets: 4, reps: "8" }, w3: { sets: 4, reps: "8", plusKg: "+ Kg" }, w4: { sets: 4, reps: "8" } },
+          { id: "p1_cablerow", muscle: "Rücken", name: "Kabelrudern", intensity: "70%", restSec: 120, restLabel: "02:00", w1: { sets: 3, reps: "10" }, w2: { sets: 3, reps: "10" }, w3: { sets: 3, reps: "10", plusKg: "+ Kg" }, w4: { sets: 3, reps: "10" } },
           { id: "p1_kickbacks", muscle: "Triceps", name: "Kickbacks am Kabelzug", intensity: "65%", restSec: 60, restLabel: "01:00 zwischen den Seiten", w1: { sets: 2, reps: "12" }, w2: { sets: 2, reps: "12" }, w3: { sets: 2, reps: "15" }, w4: { sets: 2, reps: "15" } },
           { id: "p1_dbrow", muscle: "Rücken", name: "Kurzhantelrudern", intensity: "65%", restSec: 60, restLabel: "01:00 zwischen den Seiten", w1: { sets: 2, reps: "12" }, w2: { sets: 2, reps: "12" }, w3: { sets: 3, reps: "12" }, w4: { sets: 3, reps: "12" } },
           { id: "p1_latraise", muscle: "Schultern", name: "Seitheben", intensity: "60%", restSec: 90, restLabel: "01:30", w1: { sets: 2, reps: "15" }, w2: { sets: 2, reps: "15" }, w3: { sets: 3, reps: "15" }, w4: { sets: 3, reps: "15" } },
           { id: "p1_dips", muscle: "Triceps", name: "Dips an der Bank", intensity: "Körpergewicht", restSec: 90, restLabel: "01:30", w1: { sets: 3, reps: "Max" }, w2: { sets: 3, reps: "Max" }, w3: { sets: 3, reps: "Max" }, w4: { sets: 3, reps: "Max" } },
-          { id: "p1_revfly", muscle: "Hintere Schultern", name: "Reverse Butterfly Einarmig", intensity: "65%", restSec: 60, restLabel: "01:00 zwischen den Seiten", w1: { sets: 2, reps: "12" }, w2: { sets: 2, reps: "12" }, w3: { sets: 2, reps: "12" }, w4: { sets: 2, reps: "12", plusKg: true } }
+          { id: "p1_revfly", muscle: "Hintere Schultern", name: "Reverse Butterfly Einarmig", intensity: "65%", restSec: 60, restLabel: "01:00 zwischen den Seiten", w1: { sets: 2, reps: "12" }, w2: { sets: 2, reps: "12" }, w3: { sets: 2, reps: "12" }, w4: { sets: 2, reps: "12", plusKg: "+ Kg" } }
+        ]
+      },
+      // PHASE 2 (Woche 5-8 -> w1..w4 innerhalb Phase 2)
+      p2_tag1: {
+        title: "Phase 2 – Tag 1 – Pull",
+        exercises: [
+          { id: "p2_cablerow_wide", muscle: "Rücken", name: "Kabelrudern Breit", intensity: "70%", restSec: 120, restLabel: "02:00", w1: { sets: 3, reps: "10" }, w2: { sets: 3, reps: "10" }, w3: { sets: 3, reps: "10", plusKg: "+ Kg" }, w4: { sets: 4, reps: "10" } },
+          { id: "p2_lat_vgrip", muscle: "Rücken", name: "Latzug eng mit V-Griff", intensity: "75%", restSec: 150, restLabel: "02:30", w1: { sets: 4, reps: "8" }, w2: { sets: 4, reps: "8" }, w3: { sets: 4, reps: "8", plusKg: "+ Kg" }, w4: { sets: 4, reps: "8" } },
+          { id: "p2_rear_delt", muscle: "Hintere Schultern", name: "Vorgebeugtes Seitheben", intensity: "65%", restSec: 120, restLabel: "02:00", w1: { sets: 3, reps: "12" }, w2: { sets: 3, reps: "12" }, w3: { sets: 3, reps: "12", plusKg: "+ Kg" }, w4: { sets: 3, reps: "15" } },
+          { id: "p2_pullover", muscle: "Rücken", name: "Überzüge am Kabelzug", intensity: "65%", restSec: 90, restLabel: "01:30", w1: { sets: 2, reps: "12" }, w2: { sets: 2, reps: "12" }, w3: { sets: 2, reps: "15" }, w4: { sets: 2, reps: "15" } },
+          { id: "p2_facepulls", muscle: "Schulter", name: "Facepulls", intensity: "70%", restSec: 120, restLabel: "02:00", w1: { sets: 3, reps: "10" }, w2: { sets: 3, reps: "10" }, w3: { sets: 4, reps: "10" }, w4: { sets: 4, reps: "10", plusKg: "+ Kg" } },
+          { id: "p2_shrugs", muscle: "Nacken", name: "Shrugs mit Kurzhanteln oben 2 Sec. halten", intensity: "65%", restSec: 90, restLabel: "01:30", w1: { sets: 3, reps: "20" }, w2: { sets: 3, reps: "20" }, w3: { sets: 3, reps: "20", plusKg: "+ Kg" }, w4: { sets: 3, reps: "20" } },
+          { id: "p2_scott", muscle: "Bizeps", name: "Scott Curls", intensity: "60%", restSec: 90, restLabel: "01:30", w1: { sets: 2, reps: "15" }, w2: { sets: 2, reps: "15" }, w3: { sets: 3, reps: "15" }, w4: { sets: 3, reps: "15", plusKg: "+ Kg" } }
+        ]
+      },
+      p2_tag2: {
+        title: "Phase 2 – Tag 2 – Beine / Bauch",
+        exercises: [
+          { id: "p2_frontsquat", muscle: "Beinstrecker / Rumpf", name: "Frontsquat", intensity: "75%", restSec: 180, restLabel: "03:00", w1: { sets: 3, reps: "6" }, w2: { sets: 3, reps: "6" }, w3: { sets: 3, reps: "8", plusKg: "+ Kg" }, w4: { sets: 4, reps: "8" } },
+          { id: "p2_goodmornings", muscle: "Beinbeuger / Po", name: "Good Mornings", intensity: "70%", restSec: 150, restLabel: "02:30", w1: { sets: 3, reps: "10" }, w2: { sets: 3, reps: "10" }, w3: { sets: 3, reps: "10", plusKg: "+ Kg" }, w4: { sets: 3, reps: "10" } },
+          { id: "p2_bss", muscle: "Beinstrecker / Po", name: "Bulgarian Split Squat", intensity: "60%", restSec: 120, restLabel: "02:00", w1: { sets: 2, reps: "12" }, w2: { sets: 2, reps: "12" }, w3: { sets: 2, reps: "15" }, w4: { sets: 2, reps: "15" } },
+          { id: "p2_legcurl", muscle: "Beinbeuger", name: "Beinbeuger Gerät", intensity: "55%", restSec: 90, restLabel: "01:30", w1: { sets: 3, reps: "15" }, w2: { sets: 3, reps: "15" }, w3: { sets: 3, reps: "15", plusKg: "+ 5% Kg" }, w4: { sets: 3, reps: "20" } },
+          { id: "p2_calves_stand", muscle: "Waden", name: "Wadenheben stehend", intensity: "75%", restSec: 120, restLabel: "02:00", w1: { sets: 3, reps: "8" }, w2: { sets: 3, reps: "8" }, w3: { sets: 3, reps: "10" }, w4: { sets: 3, reps: "10" } },
+          { id: "p2_cablerot", muscle: "Schräger Bauch", name: "Rotation am Kabelzug", intensity: "60%", restSec: 60, restLabel: "01:00 zwischen den Seiten", w1: { sets: 2, reps: "15" }, w2: { sets: 2, reps: "15" }, w3: { sets: 3, reps: "15" }, w4: { sets: 3, reps: "15" } },
+          { id: "p2_calves_sit", muscle: "Waden", name: "Wadenheben sitzend", intensity: "60%", restSec: 120, restLabel: "02:00", w1: { sets: 2, reps: "15" }, w2: { sets: 2, reps: "15" }, w3: { sets: 3, reps: "15" }, w4: { sets: 3, reps: "15" } },
+          { id: "p2_legraises", muscle: "Gerader Bauch", name: "Beinheben", intensity: "Körpergewicht", restSec: 90, restLabel: "01:30", w1: { sets: 2, reps: "12" }, w2: { sets: 3, reps: "12" }, w3: { sets: 3, reps: "15" }, w4: { sets: 4, reps: "15" } }
+        ]
+      },
+      p2_tag3: {
+        title: "Phase 2 – Tag 3 – Push",
+        exercises: [
+          { id: "p2_db_bench", muscle: "Brust", name: "Kurzhantel Bankdrücken", intensity: "70%", restSec: 150, restLabel: "02:30", w1: { sets: 3, reps: "10" }, w2: { sets: 3, reps: "10" }, w3: { sets: 4, reps: "10" }, w4: { sets: 4, reps: "10" } },
+          { id: "p2_dips", muscle: "Brust", name: "Dips (mit Zusatzgewicht)", intensity: "75%", restSec: 150, restLabel: "02:30", w1: { sets: 3, reps: "8" }, w2: { sets: 3, reps: "8" }, w3: { sets: 3, reps: "8", plusKg: "+ Kg" }, w4: { sets: 3, reps: "8" } },
+          { id: "p2_smith_ohp", muscle: "Schultern", name: "Schulterdrücken an der Multipresse", intensity: "70%", restSec: 120, restLabel: "02:00", w1: { sets: 3, reps: "10" }, w2: { sets: 3, reps: "10" }, w3: { sets: 3, reps: "10", plusKg: "+ Kg" }, w4: { sets: 4, reps: "10" } },
+          { id: "p2_butterfly", muscle: "Brust", name: "Butterfly", intensity: "55%", restSec: 120, restLabel: "02:00", w1: { sets: 2, reps: "15" }, w2: { sets: 2, reps: "15" }, w3: { sets: 2, reps: "20" }, w4: { sets: 2, reps: "20" } },
+          { id: "p2_tri_overhead", muscle: "Triceps", name: "Trizepsstrecken über Kopf am Kabelzug", intensity: "60%", restSec: 90, restLabel: "01:30", w1: { sets: 2, reps: "15" }, w2: { sets: 2, reps: "15" }, w3: { sets: 3, reps: "15" }, w4: { sets: 3, reps: "15" } },
+          { id: "p2_frenchpress", muscle: "Triceps", name: "French Press SZ-Stange", intensity: "70%", restSec: 120, restLabel: "02:00", w1: { sets: 2, reps: "10" }, w2: { sets: 2, reps: "10" }, w3: { sets: 2, reps: "10", plusKg: "+ Kg" }, w4: { sets: 3, reps: "10" } }
         ]
       }
     };
 
-    // Wochenpläne Phase 1 nach Körpertyp (Woche 1 bis 4, jeweils Tag 1 bis 7)
-    const PHASE1_SCHEDULES = {
-      ektomorph: {
-        label: "Ektomorph",
-        weeks: {
-          1: [
-            { day: 1, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" },
-            { day: 2, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" },
-            { day: 3, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
-            { day: 4, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
-            { day: 5, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" },
-            { day: 6, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" },
-            { day: 7, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" }
-          ],
-          2: [
-            { day: 1, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
-            { day: 2, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" },
-            { day: 3, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" },
-            { day: 4, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
-            { day: 5, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
-            { day: 6, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" },
-            { day: 7, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" }
-          ],
-          3: [
-            { day: 1, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
-            { day: 2, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
-            { day: 3, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" },
-            { day: 4, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" },
-            { day: 5, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
-            { day: 6, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
-            { day: 7, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" }
-          ],
-          4: [
-            { day: 1, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" },
-            { day: 2, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
-            { day: 3, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
-            { day: 4, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" },
-            { day: 5, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" },
-            { day: 6, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
-            { day: 7, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Lowcarb" }
-          ]
+    // Wochenpläne für Phase 1 (Woche 1-4) & Phase 2 (Woche 5-8)
+    const PHASE_SCHEDULES = {
+      p1: {
+        weekOffset: 0,
+        ektomorph: {
+          label: "Ektomorph",
+          weeks: {
+            1: [
+              { day: 1, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" },
+              { day: 2, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" },
+              { day: 3, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+              { day: 4, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+              { day: 5, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" },
+              { day: 6, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" },
+              { day: 7, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" }
+            ],
+            2: [
+              { day: 1, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+              { day: 2, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" },
+              { day: 3, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" },
+              { day: 4, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+              { day: 5, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+              { day: 6, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" },
+              { day: 7, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" }
+            ],
+            3: [
+              { day: 1, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+              { day: 2, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+              { day: 3, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" },
+              { day: 4, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" },
+              { day: 5, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+              { day: 6, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+              { day: 7, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" }
+            ],
+            4: [
+              { day: 1, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" },
+              { day: 2, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+              { day: 3, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+              { day: 4, split: "tag1", train: "Brust / Bizeps", cardio: "", diet: "Lowcarb" },
+              { day: 5, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" },
+              { day: 6, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+              { day: 7, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Lowcarb" }
+            ]
+          }
+        },
+        mesomorph: {
+          label: "Mesomorph",
+          weeks: {
+            1: [
+              { day: 1, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 8 Minuten", diet: "Lowcarb" },
+              { day: 2, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+              { day: 3, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+              { day: 4, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+              { day: 5, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 8 Minuten", diet: "Lowcarb" },
+              { day: 6, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+              { day: 7, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" }
+            ],
+            2: [
+              { day: 1, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+              { day: 2, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 8 Minuten", diet: "Lowcarb" },
+              { day: 3, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+              { day: 4, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+              { day: 5, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+              { day: 6, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 10 Minuten", diet: "Lowcarb" },
+              { day: 7, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" }
+            ],
+            3: [
+              { day: 1, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+              { day: 2, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
+              { day: 3, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 10 Minuten", diet: "Lowcarb" },
+              { day: 4, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+              { day: 5, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+              { day: 6, split: "cardio", train: "", cardio: "LISS 45 Minuten", diet: "Ladetag" },
+              { day: 7, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 10 Minuten", diet: "Lowcarb" }
+            ],
+            4: [
+              { day: 1, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+              { day: 2, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+              { day: 3, split: "cardio", train: "", cardio: "LISS 60 Minuten", diet: "Ladetag" },
+              { day: 4, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 12 Minuten", diet: "Lowcarb" },
+              { day: 5, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+              { day: 6, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+              { day: 7, split: "cardio", train: "", cardio: "HIIT 12 Minuten", diet: "Ladetag" }
+            ]
+          }
+        },
+        endomorph: {
+          label: "Endomorph",
+          weeks: {
+            1: [
+              { day: 1, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 8 Minuten", diet: "Lowcarb" },
+              { day: 2, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+              { day: 3, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+              { day: 4, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Lowcarb" },
+              { day: 5, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 8 Minuten", diet: "Lowcarb" },
+              { day: 6, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+              { day: 7, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Ladetag" }
+            ],
+            2: [
+              { day: 1, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Lowcarb" },
+              { day: 2, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 8 Minuten", diet: "Lowcarb" },
+              { day: 3, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+              { day: 4, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+              { day: 5, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Lowcarb" },
+              { day: 6, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 10 Minuten", diet: "Lowcarb" },
+              { day: 7, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" }
+            ],
+            3: [
+              { day: 1, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+              { day: 2, split: "cardio", train: "", cardio: "LISS 45 Minuten", diet: "Lowcarb" },
+              { day: 3, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 10 Minuten", diet: "Lowcarb" },
+              { day: 4, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+              { day: 5, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+              { day: 6, split: "cardio", train: "", cardio: "LISS 45 Minuten", diet: "Lowcarb" },
+              { day: 7, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 12 Minuten", diet: "Ladetag" }
+            ],
+            4: [
+              { day: 1, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+              { day: 2, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+              { day: 3, split: "cardio", train: "", cardio: "LISS 50 Minuten", diet: "Lowcarb" },
+              { day: 4, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 12 Minuten", diet: "Lowcarb" },
+              { day: 5, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
+              { day: 6, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
+              { day: 7, split: "cardio", train: "", cardio: "LISS 60 Minuten", diet: "Ladetag" }
+            ]
+          }
         }
       },
-      mesomorph: {
-        label: "Mesomorph",
-        weeks: {
-          1: [
-            { day: 1, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 8 Minuten", diet: "Lowcarb" },
-            { day: 2, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
-            { day: 3, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
-            { day: 4, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
-            { day: 5, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 8 Minuten", diet: "Lowcarb" },
-            { day: 6, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
-            { day: 7, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" }
-          ],
-          2: [
-            { day: 1, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
-            { day: 2, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 8 Minuten", diet: "Lowcarb" },
-            { day: 3, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
-            { day: 4, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
-            { day: 5, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
-            { day: 6, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 10 Minuten", diet: "Lowcarb" },
-            { day: 7, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" }
-          ],
-          3: [
-            { day: 1, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
-            { day: 2, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Ladetag" },
-            { day: 3, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 10 Minuten", diet: "Lowcarb" },
-            { day: 4, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
-            { day: 5, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
-            { day: 6, split: "cardio", train: "", cardio: "LISS 45 Minuten", diet: "Ladetag" },
-            { day: 7, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 10 Minuten", diet: "Lowcarb" }
-          ],
-          4: [
-            { day: 1, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
-            { day: 2, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
-            { day: 3, split: "cardio", train: "", cardio: "LISS 60 Minuten", diet: "Ladetag" },
-            { day: 4, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 12 Minuten", diet: "Lowcarb" },
-            { day: 5, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
-            { day: 6, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
-            { day: 7, split: "cardio", train: "", cardio: "HIIT 12 Minuten", diet: "Ladetag" }
-          ]
-        }
-      },
-      endomorph: {
-        label: "Endomorph",
-        weeks: {
-          1: [
-            { day: 1, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 8 Minuten", diet: "Lowcarb" },
-            { day: 2, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
-            { day: 3, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
-            { day: 4, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Lowcarb" },
-            { day: 5, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 8 Minuten", diet: "Lowcarb" },
-            { day: 6, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
-            { day: 7, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Ladetag" }
-          ],
-          2: [
-            { day: 1, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Lowcarb" },
-            { day: 2, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 8 Minuten", diet: "Lowcarb" },
-            { day: 3, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
-            { day: 4, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
-            { day: 5, split: "cardio", train: "", cardio: "LISS 30 Minuten", diet: "Lowcarb" },
-            { day: 6, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 10 Minuten", diet: "Lowcarb" },
-            { day: 7, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Ladetag" }
-          ],
-          3: [
-            { day: 1, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
-            { day: 2, split: "cardio", train: "", cardio: "LISS 45 Minuten", diet: "Lowcarb" },
-            { day: 3, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 10 Minuten", diet: "Lowcarb" },
-            { day: 4, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
-            { day: 5, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
-            { day: 6, split: "cardio", train: "", cardio: "LISS 45 Minuten", diet: "Lowcarb" },
-            { day: 7, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 12 Minuten", diet: "Ladetag" }
-          ],
-          4: [
-            { day: 1, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
-            { day: 2, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
-            { day: 3, split: "cardio", train: "", cardio: "LISS 50 Minuten", diet: "Lowcarb" },
-            { day: 4, split: "tag1", train: "Brust / Bizeps", cardio: "HIIT 12 Minuten", diet: "Lowcarb" },
-            { day: 5, split: "tag2", train: "Beine / Bauch", cardio: "", diet: "Lowcarb" },
-            { day: 6, split: "tag3", train: "Rücken / Triceps", cardio: "", diet: "Lowcarb" },
-            { day: 7, split: "cardio", train: "", cardio: "LISS 60 Minuten", diet: "Ladetag" }
-          ]
+      p2: {
+        weekOffset: 4, // Woche 1..4 in Phase 2 entspricht Woche 5..8
+        ektomorph: {
+          label: "Ektomorph",
+          weeks: {
+            1: [
+              { day: 1, split: "tag1", train: "Pull", cardio: "" },
+              { day: 2, split: "tag2", train: "Beine / Bauch", cardio: "" },
+              { day: 3, split: "tag3", train: "Push", cardio: "" },
+              { day: 4, split: "cardio", train: "", cardio: "HIIT 8 Minuten" },
+              { day: 5, split: "tag1", train: "Pull", cardio: "" },
+              { day: 6, split: "tag2", train: "Beine / Bauch", cardio: "" },
+              { day: 7, split: "tag3", train: "Push", cardio: "" }
+            ],
+            2: [
+              { day: 1, split: "cardio", train: "", cardio: "HIIT 10 Minuten" },
+              { day: 2, split: "tag1", train: "Pull", cardio: "" },
+              { day: 3, split: "tag2", train: "Beine / Bauch", cardio: "" },
+              { day: 4, split: "tag3", train: "Push", cardio: "" },
+              { day: 5, split: "cardio", train: "", cardio: "HIIT 10 Minuten" },
+              { day: 6, split: "tag1", train: "Pull", cardio: "" },
+              { day: 7, split: "tag2", train: "Beine / Bauch", cardio: "" }
+            ],
+            3: [
+              { day: 1, split: "tag3", train: "Push", cardio: "" },
+              { day: 2, split: "cardio", train: "", cardio: "HIIT 12 Minuten" },
+              { day: 3, split: "tag1", train: "Pull", cardio: "" },
+              { day: 4, split: "tag2", train: "Beine / Bauch", cardio: "" },
+              { day: 5, split: "tag3", train: "Push", cardio: "" },
+              { day: 6, split: "cardio", train: "", cardio: "HIIT 12 Minuten" },
+              { day: 7, split: "tag1", train: "Pull", cardio: "" }
+            ],
+            4: [
+              { day: 1, split: "tag2", train: "Beine / Bauch", cardio: "" },
+              { day: 2, split: "tag3", train: "Push", cardio: "" },
+              { day: 3, split: "cardio", train: "", cardio: "HIIT 15 Minuten" },
+              { day: 4, split: "tag1", train: "Pull", cardio: "" },
+              { day: 5, split: "tag2", train: "Beine / Bauch", cardio: "" },
+              { day: 6, split: "tag3", train: "Push", cardio: "" },
+              { day: 7, split: "cardio", train: "", cardio: "HIIT 15 Minuten" }
+            ]
+          }
+        },
+        mesomorph: {
+          label: "Mesomorph",
+          weeks: {
+            1: [
+              { day: 1, split: "tag1", train: "Pull", cardio: "Tabata" },
+              { day: 2, split: "tag2", train: "Beine / Bauch", cardio: "" },
+              { day: 3, split: "tag3", train: "Push", cardio: "HIIT 8 Minuten" },
+              { day: 4, split: "", train: "", cardio: "" },
+              { day: 5, split: "tag1", train: "Pull", cardio: "Tabata" },
+              { day: 6, split: "tag2", train: "Beine / Bauch", cardio: "" },
+              { day: 7, split: "tag3", train: "Push", cardio: "HIIT 8 Minuten" }
+            ],
+            2: [
+              { day: 1, split: "", train: "", cardio: "" },
+              { day: 2, split: "tag1", train: "Pull", cardio: "Tabata" },
+              { day: 3, split: "tag2", train: "Beine / Bauch", cardio: "" },
+              { day: 4, split: "tag3", train: "Push", cardio: "HIIT 10 Minuten" },
+              { day: 5, split: "", train: "", cardio: "" },
+              { day: 6, split: "tag1", train: "Pull", cardio: "Tabata" },
+              { day: 7, split: "tag2", train: "Beine / Bauch", cardio: "" }
+            ],
+            3: [
+              { day: 1, split: "tag3", train: "Push", cardio: "HIIT 12 Minuten" },
+              { day: 2, split: "cardio", train: "", cardio: "LISS 30 Minuten" },
+              { day: 3, split: "tag1", train: "Pull", cardio: "" },
+              { day: 4, split: "tag2", train: "Beine / Bauch", cardio: "" },
+              { day: 5, split: "tag3", train: "Push", cardio: "HIIT 12 Minuten" },
+              { day: 6, split: "cardio", train: "", cardio: "LISS 30 Minuten" },
+              { day: 7, split: "tag1", train: "Pull", cardio: "" }
+            ],
+            4: [
+              { day: 1, split: "tag2", train: "Beine / Bauch", cardio: "" },
+              { day: 2, split: "tag3", train: "Push", cardio: "HIIT 15 Minuten" },
+              { day: 3, split: "cardio", train: "", cardio: "LISS 30 Minuten" },
+              { day: 4, split: "tag1", train: "Pull", cardio: "Tabata" },
+              { day: 5, split: "tag2", train: "Beine / Bauch", cardio: "" },
+              { day: 6, split: "tag3", train: "Push", cardio: "HIIT 15 Minuten" },
+              { day: 7, split: "cardio", train: "", cardio: "LISS 30 Minuten" }
+            ]
+          }
+        },
+        endomorph: {
+          label: "Endomorph",
+          weeks: {
+            1: [
+              { day: 1, split: "tag1", train: "Pull", cardio: "Tabata" },
+              { day: 2, split: "tag2", train: "Beine / Bauch", cardio: "" },
+              { day: 3, split: "tag3", train: "Push", cardio: "HIIT 8 Minuten" },
+              { day: 4, split: "cardio", train: "", cardio: "LISS 30 Minuten" },
+              { day: 5, split: "tag1", train: "Pull", cardio: "" },
+              { day: 6, split: "tag2", train: "Beine / Bauch", cardio: "" },
+              { day: 7, split: "tag3", train: "Push", cardio: "HIIT 8 Minuten" }
+            ],
+            2: [
+              { day: 1, split: "cardio", train: "", cardio: "LISS 30 Minuten" },
+              { day: 2, split: "tag1", train: "Pull", cardio: "" },
+              { day: 3, split: "tag2", train: "Beine / Bauch", cardio: "" },
+              { day: 4, split: "tag3", train: "Push", cardio: "HIIT 10 Minuten" },
+              { day: 5, split: "cardio", train: "", cardio: "LISS 30 Minuten" },
+              { day: 6, split: "tag1", train: "Pull", cardio: "" },
+              { day: 7, split: "tag2", train: "Beine / Bauch", cardio: "" }
+            ],
+            3: [
+              { day: 1, split: "tag3", train: "Push", cardio: "HIIT 12 Minuten" },
+              { day: 2, split: "cardio", train: "", cardio: "LISS 30 Minuten" },
+              { day: 3, split: "tag1", train: "Pull", cardio: "Tabata" },
+              { day: 4, split: "tag2", train: "Beine / Bauch", cardio: "" },
+              { day: 5, split: "tag3", train: "Push", cardio: "HIIT 12 Minuten" },
+              { day: 6, split: "cardio", train: "", cardio: "LISS 30 Minuten" },
+              { day: 7, split: "tag1", train: "Pull", cardio: "Tabata" }
+            ],
+            4: [
+              { day: 1, split: "tag2", train: "Beine / Bauch", cardio: "" },
+              { day: 2, split: "tag3", train: "Push", cardio: "HIIT 15 Minuten" },
+              { day: 3, split: "cardio", train: "", cardio: "LISS 30 Minuten" },
+              { day: 4, split: "tag1", train: "Pull", cardio: "Tabata" },
+              { day: 5, split: "tag2", train: "Beine / Bauch", cardio: "" },
+              { day: 6, split: "tag3", train: "Push", cardio: "HIIT 15 Minuten" },
+              { day: 7, split: "cardio", train: "", cardio: "LISS 30 Minuten" }
+            ]
+          }
         }
       }
     };
@@ -1332,11 +1529,11 @@
       document.getElementById("programSelect").value = appState.program;
       document.getElementById("phaseSelect").value = appState.phase;
 
-      const isP1 = appState.phase === "p1";
-      document.getElementById("bodyTypeWrap").style.display = isP1 ? "block" : "none";
-      document.getElementById("weekScheduleAccordion").style.display = isP1 ? "block" : "none";
-      document.getElementById("splitTabsWrap").style.display = isP1 ? "grid" : "none";
-      document.getElementById("infoAccordion").style.display = isP1 ? "none" : "block";
+      const isPhased = appState.phase === "p1" || appState.phase === "p2";
+      document.getElementById("bodyTypeWrap").style.display = isPhased ? "block" : "none";
+      document.getElementById("weekScheduleAccordion").style.display = isPhased ? "block" : "none";
+      document.getElementById("splitTabsWrap").style.display = isPhased ? "grid" : "none";
+      document.getElementById("infoAccordion").style.display = isPhased ? "none" : "block";
 
       // Body Type buttons
       ["ektomorph", "mesomorph", "endomorph"].forEach(bt => {
@@ -1346,15 +1543,26 @@
 
       // Week buttons
       const weekGrid = document.getElementById("weekSelectorGrid");
-      const totalWeeks = isP1 ? 4 : 2;
-      weekGrid.className = "segmented " + (isP1 ? "cols-4" : "");
+      const totalWeeks = isPhased ? 4 : 2;
+      const offset = isPhased ? PHASE_SCHEDULES[appState.phase].weekOffset : 0;
+      weekGrid.className = "segmented " + (isPhased ? "cols-4" : "");
       let weekBtnsHtml = "";
       for (let w = 1; w <= totalWeeks; w++) {
-        weekBtnsHtml += `<button class="seg-btn ${appState.week === w ? 'active' : ''}" onclick="setWeek(${w})">Woche ${w}</button>`;
+        const displayWeek = w + offset;
+        const subText = offset > 0 ? `<small>P2-W${w}</small>` : "";
+        weekBtnsHtml += `<button class="seg-btn ${appState.week === w ? 'active' : ''}" onclick="setWeek(${w})">Woche ${displayWeek}${subText}</button>`;
       }
       weekGrid.innerHTML = weekBtnsHtml;
 
-      // Split tabs
+      // Split tabs labels & active state
+      if (isPhased) {
+        const labels = SPLIT_LABELS[appState.phase];
+        document.getElementById("splitLabel1").textContent = labels.tag1;
+        document.getElementById("splitLabel2").textContent = labels.tag2;
+        document.getElementById("splitLabel3").textContent = labels.tag3;
+        document.getElementById("splitLabel4").textContent = labels.cardio;
+      }
+
       ["tag1", "tag2", "tag3", "cardio"].forEach(sp => {
         const el = document.getElementById("split-" + sp);
         if (el) el.classList.toggle("active", appState.split === sp);
@@ -1362,19 +1570,21 @@
     }
 
     // ==========================================
-    // RENDER 7-DAY SCHEDULE (PHASE 1)
+    // RENDER 7-DAY SCHEDULE (PHASE 1 & PHASE 2)
     // ==========================================
-    function renderPhase1WeekSchedule() {
-      const schedObj = PHASE1_SCHEDULES[appState.bodyType];
+    function renderPhaseWeekSchedule() {
+      const phaseData = PHASE_SCHEDULES[appState.phase];
+      const schedObj = phaseData[appState.bodyType];
+      const displayWeek = appState.week + phaseData.weekOffset;
       const days = schedObj.weeks[appState.week] || [];
+
       document.getElementById("weekScheduleTitle").textContent =
-        `📅 Wochenplan ${schedObj.label} – Woche ${appState.week} (Tag 1–7)`;
+        `📅 Wochenplan ${schedObj.label} – Woche ${displayWeek} (Tag 1–7)`;
 
       const container = document.getElementById("weekDaysContainer");
       container.innerHTML = days.map(d => {
-        const checkKey = `${appState.program}_p1_${appState.bodyType}_w${appState.week}_d${d.day}`;
+        const checkKey = `${appState.program}_${appState.phase}_${appState.bodyType}_w${appState.week}_d${d.day}`;
         const isDone = !!appState.dayChecks[checkKey];
-        const dietClass = d.diet === "Ladetag" ? "diet-ladetag" : "diet-lowcarb";
 
         let tasksHtml = "";
         if (d.train) {
@@ -1383,12 +1593,19 @@
         if (d.cardio) {
           tasksHtml += `<span class="day-cardio-text" style="cursor:pointer;" onclick="jumpToSplit('cardio')">🏃 ${d.cardio}</span>`;
         }
+        if (!d.train && !d.cardio) {
+          tasksHtml += `<span class="day-rest-text">🛌 Ruhetag</span>`;
+        }
+
+        const dietHtml = d.diet
+          ? `<span class="diet-pill ${d.diet === 'Ladetag' ? 'diet-ladetag' : 'diet-lowcarb'}">${d.diet}</span>`
+          : `<span></span>`;
 
         return `
           <div class="day-row ${isDone ? 'day-done' : ''}">
             <span class="day-badge">Tag ${d.day}</span>
             <div class="day-tasks">${tasksHtml}</div>
-            <span class="diet-pill ${dietClass}">${d.diet}</span>
+            ${dietHtml}
             <button class="check-btn" onclick="toggleDayCheck('${checkKey}')">✓</button>
           </div>
         `;
@@ -1398,7 +1615,7 @@
     function toggleDayCheck(key) {
       appState.dayChecks[key] = !appState.dayChecks[key];
       saveState();
-      renderPhase1WeekSchedule();
+      renderPhaseWeekSchedule();
     }
 
     function jumpToSplit(splitKey) {
@@ -1412,18 +1629,19 @@
     function renderWorkout() {
       const container = document.getElementById("exerciseContainer");
       const progressWrap = document.getElementById("progressWrap");
+      const isPhased = appState.phase === "p1" || appState.phase === "p2";
 
-      if (appState.phase === "p1") {
-        renderPhase1WeekSchedule();
+      if (isPhased) {
+        renderPhaseWeekSchedule();
         if (appState.split === "cardio") {
           progressWrap.style.display = "none";
-          renderPhase1Cardio(container);
+          renderPhaseCardio(container);
           return;
         }
       }
 
       progressWrap.style.display = "flex";
-      const splitKey = appState.phase === "w1_2" ? "w1_2" : `p1_${appState.split}`;
+      const splitKey = appState.phase === "w1_2" ? "w1_2" : `${appState.phase}_${appState.split}`;
       const splitData = WORKOUT_SPLITS[splitKey];
       const weekKey = "w" + appState.week;
 
@@ -1482,13 +1700,13 @@
           : "";
 
         const plusKgBadge = spec.plusKg
-          ? `<span class="plus-kg-tag">⚡ + Kg steigern</span>`
+          ? `<span class="plus-kg-tag">⚡ ${spec.plusKg} steigern</span>`
           : "";
 
         const metaHtml = spec.type === "mobility"
           ? `<div class="ex-meta"><span class="meta-badge">Zeitpunkt: <strong>${spec.reps}</strong></span></div>`
           : `<div class="ex-meta">
-               <span class="meta-badge">Ziel: <strong>${spec.sets} × ${spec.reps}${spec.plusKg ? ' + Kg' : ''}</strong></span>
+               <span class="meta-badge">Ziel: <strong>${spec.sets} × ${spec.reps}${spec.plusKg ? ' ' + spec.plusKg : ''}</strong></span>
                <span class="meta-badge">Intensität: <strong>${ex.intensity}${ex.intensity.includes('%') ? ' 1RM' : ''}</strong></span>
                <span class="meta-badge">Pause: <strong>${ex.restLabel}</strong></span>
              </div>`;
@@ -1516,8 +1734,10 @@
       document.getElementById("progressFill").style.width = pct + "%";
     }
 
-    function renderPhase1Cardio(container) {
-      const schedObj = PHASE1_SCHEDULES[appState.bodyType];
+    function renderPhaseCardio(container) {
+      const phaseData = PHASE_SCHEDULES[appState.phase];
+      const schedObj = phaseData[appState.bodyType];
+      const displayWeek = appState.week + phaseData.weekOffset;
       const days = schedObj.weeks[appState.week] || [];
       const cardioDays = days.filter(d => d.cardio);
 
@@ -1525,43 +1745,100 @@
         ? cardioDays.map(d => `<span class="meta-badge">Tag ${d.day}: <strong>${d.cardio}</strong></span>`).join("")
         : `<span class="meta-badge">Keine Cardio-Einheit in dieser Woche</span>`;
 
-      container.innerHTML = `
-        <div class="exercise-card">
-          <div class="tag-row"><span class="muscle-tag">Dein Plan – Woche ${appState.week} (${schedObj.label})</span></div>
-          <div class="ex-title" style="margin-bottom: 10px;">Geplante Cardio-Einheiten</div>
-          <div class="ex-meta">${plannedHtml}</div>
-        </div>
-
-        <div class="exercise-card">
-          <div class="tag-row"><span class="muscle-tag">LISS Cardio</span></div>
-          <div class="ex-title" style="margin-bottom: 8px;">Crosstrainer oder zügiger Spaziergang</div>
-          <div class="ex-meta">
-            <span class="meta-badge">Intensität: <strong>70% Hf Max</strong></span>
-            <span class="meta-badge">Pause: <strong>Durchgehend (X)</strong></span>
-            <span class="meta-badge">Dauer: <strong>Siehe Wochenplan</strong></span>
-          </div>
-        </div>
-
-        <div class="exercise-card">
-          <div class="tag-row"><span class="muscle-tag">HIIT Intervalltraining</span></div>
-          <div class="ex-title" style="margin-bottom: 8px;">Crosstrainer (10 Sek. Vollgas / 50 Sek. langsam)</div>
-          <div class="ex-meta">
-            <span class="meta-badge">Belastung: <strong>10 Sec. Vollgas</strong></span>
-            <span class="meta-badge">Erholung: <strong>50 Sec. langsam</strong></span>
-            <span class="meta-badge">Dauer: <strong>Siehe Wochenplan</strong></span>
+      if (appState.phase === "p1") {
+        container.innerHTML = `
+          <div class="exercise-card">
+            <div class="tag-row"><span class="muscle-tag">Dein Plan – Woche ${displayWeek} (${schedObj.label})</span></div>
+            <div class="ex-title" style="margin-bottom: 10px;">Geplante Cardio-Einheiten</div>
+            <div class="ex-meta">${plannedHtml}</div>
           </div>
 
-          <div class="hiit-box">
-            <div style="font-size: 13px; font-weight: 700;">⏱ Integrierter HIIT-Intervall-Timer starten:</div>
-            <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Wechselt automatisch jede Minute zwischen 10s Vollgas & 50s langsam mit Signalton.</div>
-            <div class="hiit-btns">
-              <button class="hiit-start-btn" onclick="startHiitTimer(8)">8 Min. (8 Runden)</button>
-              <button class="hiit-start-btn" onclick="startHiitTimer(10)">10 Min. (10 Runden)</button>
-              <button class="hiit-start-btn" onclick="startHiitTimer(12)">12 Min. (12 Runden)</button>
+          <div class="exercise-card">
+            <div class="tag-row"><span class="muscle-tag">LISS Cardio</span></div>
+            <div class="ex-title" style="margin-bottom: 8px;">Crosstrainer oder zügiger Spaziergang</div>
+            <div class="ex-meta">
+              <span class="meta-badge">Intensität: <strong>70% Hf Max</strong></span>
+              <span class="meta-badge">Pause: <strong>Durchgehend (X)</strong></span>
+              <span class="meta-badge">Dauer: <strong>Siehe Wochenplan</strong></span>
             </div>
           </div>
-        </div>
-      `;
+
+          <div class="exercise-card">
+            <div class="tag-row"><span class="muscle-tag">HIIT Intervalltraining (Phase 1)</span></div>
+            <div class="ex-title" style="margin-bottom: 8px;">Crosstrainer (10 Sek. Vollgas / 50 Sek. langsam)</div>
+            <div class="ex-meta">
+              <span class="meta-badge">Belastung: <strong>10 Sec. Vollgas</strong></span>
+              <span class="meta-badge">Erholung: <strong>50 Sec. langsam</strong></span>
+              <span class="meta-badge">Dauer: <strong>Siehe Wochenplan</strong></span>
+            </div>
+
+            <div class="hiit-box">
+              <div style="font-size: 13px; font-weight: 700;">⏱ HIIT-Timer starten (10s Vollgas / 50s langsam):</div>
+              <div class="hiit-btns cols-3">
+                <button class="hiit-start-btn" onclick="startIntervalTimer(8*60, 10, 50, 'HIIT')">8 Min. (8 Runden)</button>
+                <button class="hiit-start-btn" onclick="startIntervalTimer(10*60, 10, 50, 'HIIT')">10 Min. (10 Runden)</button>
+                <button class="hiit-start-btn" onclick="startIntervalTimer(12*60, 10, 50, 'HIIT')">12 Min. (12 Runden)</button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        // Phase 2 Cardio (HIIT 20s/40s, Tabata Mountainclimbers 4 Min, LISS 65-70% Hf Max)
+        container.innerHTML = `
+          <div class="exercise-card">
+            <div class="tag-row"><span class="muscle-tag">Dein Plan – Woche ${displayWeek} (${schedObj.label})</span></div>
+            <div class="ex-title" style="margin-bottom: 10px;">Geplante Cardio-Einheiten</div>
+            <div class="ex-meta">${plannedHtml}</div>
+          </div>
+
+          <div class="exercise-card">
+            <div class="tag-row"><span class="muscle-tag">HIIT Intervalltraining (Phase 2)</span></div>
+            <div class="ex-title" style="margin-bottom: 8px;">Crosstrainer (20 Sek. Vollgas / 40 Sek. langsam)</div>
+            <div class="ex-meta">
+              <span class="meta-badge">Belastung: <strong>20 Sec. Vollgas</strong></span>
+              <span class="meta-badge">Erholung: <strong>40 Sec. langsam</strong></span>
+              <span class="meta-badge">Dauer: <strong>Siehe Wochenplan</strong></span>
+            </div>
+
+            <div class="hiit-box">
+              <div style="font-size: 13px; font-weight: 700;">⏱ HIIT-Timer starten (20s Vollgas / 40s langsam):</div>
+              <div class="hiit-btns cols-4">
+                <button class="hiit-start-btn" onclick="startIntervalTimer(8*60, 20, 40, 'HIIT')">8 Min.</button>
+                <button class="hiit-start-btn" onclick="startIntervalTimer(10*60, 20, 40, 'HIIT')">10 Min.</button>
+                <button class="hiit-start-btn" onclick="startIntervalTimer(12*60, 20, 40, 'HIIT')">12 Min.</button>
+                <button class="hiit-start-btn" onclick="startIntervalTimer(15*60, 20, 40, 'HIIT')">15 Min.</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="exercise-card">
+            <div class="tag-row"><span class="muscle-tag">Tabata</span></div>
+            <div class="ex-title" style="margin-bottom: 8px;">Mountainclimbers</div>
+            <div class="ex-meta">
+              <span class="meta-badge">Intensität: <strong>Körpergewicht (20s Vollgas)</strong></span>
+              <span class="meta-badge">Pause: <strong>10 Sec.</strong></span>
+              <span class="meta-badge">Dauer: <strong>4 Minuten (8 Runden)</strong></span>
+            </div>
+
+            <div class="hiit-box">
+              <div style="font-size: 13px; font-weight: 700;">🔥 Tabata-Timer starten (20s Vollgas / 10s Pause):</div>
+              <div class="hiit-btns" style="grid-template-columns: 1fr;">
+                <button class="hiit-start-btn" onclick="startIntervalTimer(4*60, 20, 10, 'Tabata')">4 Min. Tabata starten (8 Runden)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="exercise-card">
+            <div class="tag-row"><span class="muscle-tag">LISS Cardio</span></div>
+            <div class="ex-title" style="margin-bottom: 8px;">Schneller Spaziergang oder Crosstrainer</div>
+            <div class="ex-meta">
+              <span class="meta-badge">Intensität: <strong>65% - 70% Hf Max</strong></span>
+              <span class="meta-badge">Pause: <strong>Durchgehend (X)</strong></span>
+              <span class="meta-badge">Dauer: <strong>Siehe Wochenplan</strong></span>
+            </div>
+          </div>
+        `;
+      }
     }
 
     function updateSetInput(logKey, field, val) {
@@ -1594,12 +1871,12 @@
     }
 
     // ==========================================
-    // REST TIMER & HIIT INTERVAL TIMER
+    // REST TIMER & HIIT/TABATA INTERVAL TIMER
     // ==========================================
     let timerInterval = null;
     let remainingSec = 0;
     let timerPaused = false;
-    let isHiitMode = false;
+    let isIntervalMode = false;
 
     function playBeep(freq = 880, duration = 0.35) {
       try {
@@ -1624,7 +1901,7 @@
 
     function startTimer(seconds, label = "Satzpause") {
       clearInterval(timerInterval);
-      isHiitMode = false;
+      isIntervalMode = false;
       remainingSec = seconds;
       timerPaused = false;
       const bar = document.getElementById("timerBar");
@@ -1649,35 +1926,37 @@
       }, 1000);
     }
 
-    function startHiitTimer(minutes) {
+    function startIntervalTimer(totalDuration, workSec, restSec, modeName) {
       clearInterval(timerInterval);
-      isHiitMode = true;
-      const totalDuration = minutes * 60;
+      isIntervalMode = true;
       remainingSec = totalDuration;
       timerPaused = false;
+
+      const cycleLen = workSec + restSec;
+      const totalRounds = Math.round(totalDuration / cycleLen);
 
       const bar = document.getElementById("timerBar");
       document.getElementById("btnMinus15").style.display = "none";
       document.getElementById("btnPlus15").style.display = "none";
       document.getElementById("timerToggleBtn").textContent = "Pause";
 
-      function updateHiitState() {
+      function updateIntervalState() {
         const elapsed = totalDuration - remainingSec;
-        const round = Math.floor(elapsed / 60) + 1;
-        const secInMinute = elapsed % 60;
-        const isSprint = secInMinute < 10;
-        const phaseRemaining = isSprint ? (10 - secInMinute) : (60 - secInMinute);
+        const round = Math.floor(elapsed / cycleLen) + 1;
+        const secInCycle = elapsed % cycleLen;
+        const isSprint = secInCycle < workSec;
+        const phaseRemaining = isSprint ? (workSec - secInCycle) : (cycleLen - secInCycle);
 
-        if (secInMinute === 0 && remainingSec > 0) playBeep(1046, 0.35);
-        if (secInMinute === 10 && remainingSec > 0) playBeep(660, 0.3);
+        if (secInCycle === 0 && remainingSec > 0) playBeep(1046, 0.35);
+        if (secInCycle === workSec && remainingSec > 0) playBeep(660, 0.3);
 
         bar.className = "timer-bar visible " + (isSprint ? "hiit-sprint" : "hiit-recover");
         document.getElementById("timerExName").textContent =
-          `HIIT Runde ${round}/${minutes} • ${isSprint ? '🔥 10s VOLLGAS' : '😮‍💨 50s LANGSAM'} (${phaseRemaining}s)`;
+          `${modeName} Runde ${round}/${totalRounds} • ${isSprint ? `🔥 ${workSec}s VOLLGAS` : `😮‍💨 ${restSec}s PAUSE`} (${phaseRemaining}s)`;
         document.getElementById("timerDisplay").textContent = formatTime(remainingSec);
       }
 
-      updateHiitState();
+      updateIntervalState();
 
       timerInterval = setInterval(() => {
         if (!timerPaused) {
@@ -1686,11 +1965,11 @@
             clearInterval(timerInterval);
             playBeep(880, 0.6);
             bar.className = "timer-bar visible";
-            document.getElementById("timerExName").textContent = "HIIT abgeschlossen!";
+            document.getElementById("timerExName").textContent = `${modeName} abgeschlossen!`;
             document.getElementById("timerDisplay").textContent = "FERTIG!";
             setTimeout(() => stopTimer(), 4000);
           } else {
-            updateHiitState();
+            updateIntervalState();
           }
         }
       }, 1000);
@@ -1701,7 +1980,7 @@
     }
 
     function adjustTimer(delta) {
-      if (isHiitMode) return;
+      if (isIntervalMode) return;
       remainingSec = Math.max(5, remainingSec + delta);
       updateTimerDisplay();
     }
@@ -1725,11 +2004,11 @@
       const r = parseInt(document.getElementById("calcReps").value, 10);
       const grid = document.getElementById("pctGrid");
       const percentages = [
-        { pct: 55, note: "Woche 1–2", hi: true },
-        { pct: 60, note: "Phase 1 Iso", hi: true },
-        { pct: 65, note: "Phase 1 / Incline", hi: true },
-        { pct: 70, note: "Phase 1 Basis", hi: true },
-        { pct: 75, note: "Beinpresse / Lat", hi: true },
+        { pct: 55, note: "W1–2 / Iso", hi: true },
+        { pct: 60, note: "Phase 1 & 2", hi: true },
+        { pct: 65, note: "Phase 1 & 2", hi: true },
+        { pct: 70, note: "Phase 1 & 2", hi: true },
+        { pct: 75, note: "Schwere Sätze", hi: true },
         { pct: 80, note: "", hi: false },
         { pct: 85, note: "", hi: false },
         { pct: 90, note: "", hi: false }
@@ -1769,7 +2048,10 @@
         ...WORKOUT_SPLITS.w1_2.exercises,
         ...WORKOUT_SPLITS.p1_tag1.exercises,
         ...WORKOUT_SPLITS.p1_tag2.exercises,
-        ...WORKOUT_SPLITS.p1_tag3.exercises
+        ...WORKOUT_SPLITS.p1_tag3.exercises,
+        ...WORKOUT_SPLITS.p2_tag1.exercises,
+        ...WORKOUT_SPLITS.p2_tag2.exercises,
+        ...WORKOUT_SPLITS.p2_tag3.exercises
       ];
 
       const seen = new Set();
