@@ -49,15 +49,45 @@
       background: rgba(13, 13, 15, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+      padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hamburger-btn {
+      width: 40px;
+      height: 40px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: 0.15s ease;
+    }
+
+    .hamburger-btn:active {
+      transform: scale(0.95);
+      border-color: var(--accent);
     }
 
     .brand {
       display: flex;
       flex-direction: column;
+      cursor: pointer;
     }
 
     .brand-sub {
@@ -92,6 +122,110 @@
       transform: scale(0.97);
     }
 
+    /* Slide-out Hamburger Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      z-index: 70;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 285px;
+      max-width: 82vw;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      transform: translateX(-100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .nav-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .drawer-section-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin: 12px 4px 6px;
+    }
+
+    .drawer-item {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      transition: 0.15s ease;
+    }
+
+    .drawer-item:hover {
+      background: var(--surface-2);
+    }
+
+    .drawer-item.active {
+      background: var(--accent-soft);
+      border-color: rgba(225, 29, 72, 0.45);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .drawer-item .d-icon {
+      font-size: 17px;
+      width: 22px;
+      text-align: center;
+    }
+
     /* Main Container */
     main {
       max-width: 740px;
@@ -105,6 +239,135 @@
 
     .view.active {
       display: block;
+    }
+
+    /* Hauptmenü / Dashboard View */
+    .hero-card {
+      background: linear-gradient(135deg, #1d1419 0%, #16161a 65%);
+      border: 1px solid rgba(225, 29, 72, 0.4);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #ff8fa3;
+      background: var(--accent-soft);
+      padding: 4px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .hero-card h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero-status {
+      font-size: 13.5px;
+      color: #d6d6df;
+      margin-bottom: 14px;
+    }
+
+    .primary-cta {
+      width: 100%;
+      background: var(--accent);
+      border: none;
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .primary-cta:active {
+      transform: scale(0.98);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .menu-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 14px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: 0.15s ease;
+    }
+
+    .menu-tile:active {
+      transform: scale(0.98);
+      border-color: var(--accent);
+    }
+
+    .menu-tile-icon {
+      font-size: 24px;
+    }
+
+    .menu-tile-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .menu-tile-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .phase-quick-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .phase-quick-btn {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .phase-quick-btn:active {
+      border-color: var(--accent);
+    }
+
+    .phase-quick-btn strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .phase-quick-btn span {
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
     /* Program & Phase Controls */
@@ -789,8 +1052,8 @@
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
       z-index: 50;
     }
 
@@ -802,10 +1065,10 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       cursor: pointer;
-      padding: 4px;
+      padding: 4px 2px;
     }
 
     .nav-btn.active {
@@ -825,7 +1088,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 60;
+      z-index: 90;
     }
 
     .modal-backdrop.open {
@@ -878,15 +1141,128 @@
 </head>
 <body>
 
+  <!-- SLIDE-OUT HAMBURGER MENU -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-label="Hauptmenü">
+    <div class="drawer-header">
+      <div class="brand">
+        <span class="brand-sub">3.0 Revolution</span>
+        <span class="brand-title">Hauptmenü</span>
+      </div>
+      <button class="drawer-close" onclick="closeDrawer()" aria-label="Menü schließen">✕</button>
+    </div>
+
+    <div class="drawer-section-label">Navigation</div>
+    <button class="drawer-item" data-tab="home" onclick="switchTab('home'); closeDrawer();">
+      <span class="d-icon">🏠</span> Hauptmenü (Übersicht)
+    </button>
+    <button class="drawer-item active" data-tab="training" onclick="switchTab('training'); closeDrawer();">
+      <span class="d-icon">🏋️</span> Trainingsplan
+    </button>
+    <button class="drawer-item" data-tab="calculator" onclick="switchTab('calculator'); closeDrawer();">
+      <span class="d-icon">🧮</span> Intensitätenrechner (1RM)
+    </button>
+    <button class="drawer-item" data-tab="exercises" onclick="switchTab('exercises'); closeDrawer();">
+      <span class="d-icon">📋</span> Übungsübersicht
+    </button>
+    <button class="drawer-item" data-tab="recipes" onclick="switchTab('recipes'); closeDrawer();">
+      <span class="d-icon">🥗</span> Ernährung & Rezepte
+    </button>
+
+    <div class="drawer-section-label">Schnellwahl Trainingsblöcke</div>
+    <button class="drawer-item" onclick="quickJumpPhase('w1_2')">
+      <span class="d-icon">⚡</span> Woche 1–2 (Kraftausdauer)
+    </button>
+    <button class="drawer-item" onclick="quickJumpPhase('p1')">
+      <span class="d-icon">🔥</span> Phase 1 (Woche 1–4)
+    </button>
+    <button class="drawer-item" onclick="quickJumpPhase('p2')">
+      <span class="d-icon">🚀</span> Phase 2 (Woche 5–8)
+    </button>
+
+    <div class="drawer-section-label">Daten & Einstellungen</div>
+    <button class="drawer-item" onclick="closeDrawer(); openBackupModal();">
+      <span class="d-icon">💾</span> Backup / Daten sichern
+    </button>
+  </aside>
+
+  <!-- TOP HEADER -->
   <header>
-    <div class="brand">
-      <span class="brand-sub">3.0 Revolution</span>
-      <span class="brand-title">Trainingsplan</span>
+    <div class="header-left">
+      <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleDrawer()" aria-label="Hauptmenü öffnen">☰</button>
+      <div class="brand" onclick="switchTab('home')">
+        <span class="brand-sub">3.0 Revolution</span>
+        <span class="brand-title" id="headerTitle">Trainingsplan</span>
+      </div>
     </div>
     <button class="icon-btn" onclick="openBackupModal()">💾 Backup</button>
   </header>
 
   <main>
+    <!-- TAB 0: HAUPTMENÜ / STARTÜBERSICHT -->
+    <section id="view-home" class="view">
+      <div class="hero-card">
+        <span class="hero-badge">Hauptmenü</span>
+        <h2>Willkommen zurück</h2>
+        <div class="hero-status" id="homeStatusSummary">
+          Aktueller Fokus: 12-Wochenprogramm • Woche 1–2
+        </div>
+        <button class="primary-cta" onclick="switchTab('training')">
+          <span>🏋️ Weiter zum aktuellen Training</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <label class="small-label" style="margin-bottom: 8px;">Bereiche der App</label>
+      <div class="menu-grid">
+        <button class="menu-tile" onclick="switchTab('training')">
+          <span class="menu-tile-icon">🏋️</span>
+          <span class="menu-tile-title">Trainingsplan</span>
+          <span class="menu-tile-desc">Splits, Wochenpläne, Gewichte loggen & Satz-Timer</span>
+        </button>
+        <button class="menu-tile" onclick="switchTab('calculator')">
+          <span class="menu-tile-icon">🧮</span>
+          <span class="menu-tile-title">1RM Rechner</span>
+          <span class="menu-tile-desc">Trainingsgewichte für 55 % bis 90 % Intensität berechnen</span>
+        </button>
+        <button class="menu-tile" onclick="switchTab('exercises')">
+          <span class="menu-tile-icon">📋</span>
+          <span class="menu-tile-title">Übungen</span>
+          <span class="menu-tile-desc">Alle Übungen nach Muskelgruppe im Überblick</span>
+        </button>
+        <button class="menu-tile" onclick="switchTab('recipes')">
+          <span class="menu-tile-icon">🥗</span>
+          <span class="menu-tile-title">Rezepte & Diät</span>
+          <span class="menu-tile-desc">Lowcarb, Ladetage, Deload & Mahlzeitenplan</span>
+        </button>
+      </div>
+
+      <label class="small-label" style="margin-bottom: 8px;">Direkt in eine Phase springen</label>
+      <div class="phase-quick-list">
+        <button class="phase-quick-btn" onclick="quickJumpPhase('w1_2')">
+          <div>
+            <strong>⚡ Woche 1 – 2: Kraftausdauer</strong>
+            <span>4x/Woche • Laktattoleranz & Gewichtsfindung (55–65 % 1RM)</span>
+          </div>
+          <span>→</span>
+        </button>
+        <button class="phase-quick-btn" onclick="quickJumpPhase('p1')">
+          <div>
+            <strong>🔥 Phase 1: Woche 1 – 4</strong>
+            <span>Brust/Bizeps • Beine/Bauch • Rücken/Triceps + LISS/HIIT</span>
+          </div>
+          <span>→</span>
+        </button>
+        <button class="phase-quick-btn" onclick="quickJumpPhase('p2')">
+          <div>
+            <strong>🚀 Phase 2: Woche 5 – 8</strong>
+            <span>Pull • Beine/Bauch • Push + HIIT 20/40 & Tabata</span>
+          </div>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
     <!-- TAB 1: TRAINING -->
     <section id="view-training" class="view active">
       <div class="control-card">
@@ -1047,19 +1423,23 @@
 
   <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('training', this)">
+    <button class="nav-btn" data-tab="home" onclick="switchTab('home')">
+      <span class="nav-icon">🏠</span>
+      <span>Menü</span>
+    </button>
+    <button class="nav-btn active" data-tab="training" onclick="switchTab('training')">
       <span class="nav-icon">🏋️</span>
       <span>Training</span>
     </button>
-    <button class="nav-btn" onclick="switchTab('calculator', this)">
+    <button class="nav-btn" data-tab="calculator" onclick="switchTab('calculator')">
       <span class="nav-icon">🧮</span>
       <span>Rechner</span>
     </button>
-    <button class="nav-btn" onclick="switchTab('exercises', this)">
+    <button class="nav-btn" data-tab="exercises" onclick="switchTab('exercises')">
       <span class="nav-icon">📋</span>
       <span>Übungen</span>
     </button>
-    <button class="nav-btn" onclick="switchTab('recipes', this)">
+    <button class="nav-btn" data-tab="recipes" onclick="switchTab('recipes')">
       <span class="nav-icon">🥗</span>
       <span>Rezepte</span>
     </button>
@@ -1086,6 +1466,14 @@
     const SPLIT_LABELS = {
       p1: { tag1: "Brust / Bizeps", tag2: "Beine / Bauch", tag3: "Rücken / Triceps", cardio: "Cardio (LISS/HIIT)" },
       p2: { tag1: "Pull", tag2: "Beine / Bauch", tag3: "Push", cardio: "Cardio (HIIT/Tabata)" }
+    };
+
+    const TAB_TITLES = {
+      home: "Hauptmenü",
+      training: "Trainingsplan",
+      calculator: "1RM Rechner",
+      exercises: "Übungen",
+      recipes: "Ernährung & Rezepte"
     };
 
     const WORKOUT_SPLITS = {
@@ -1141,7 +1529,7 @@
           { id: "p1_revfly", muscle: "Hintere Schultern", name: "Reverse Butterfly Einarmig", intensity: "65%", restSec: 60, restLabel: "01:00 zwischen den Seiten", w1: { sets: 2, reps: "12" }, w2: { sets: 2, reps: "12" }, w3: { sets: 2, reps: "12" }, w4: { sets: 2, reps: "12", plusKg: "+ Kg" } }
         ]
       },
-      // PHASE 2 (Woche 5-8 -> w1..w4 innerhalb Phase 2)
+      // PHASE 2 (Woche 5-8)
       p2_tag1: {
         title: "Phase 2 – Tag 1 – Pull",
         exercises: [
@@ -1309,7 +1697,7 @@
         }
       },
       p2: {
-        weekOffset: 4, // Woche 1..4 in Phase 2 entspricht Woche 5..8
+        weekOffset: 4,
         ektomorph: {
           label: "Ektomorph",
           weeks: {
@@ -1474,13 +1862,78 @@
     }
 
     // ==========================================
-    // NAVIGATION & UI CONTROLS
+    // HAMBURGER DRAWER & NAVIGATION
     // ==========================================
-    function switchTab(tabName, btnEl) {
+    function toggleDrawer() {
+      const drawer = document.getElementById("navDrawer");
+      const backdrop = document.getElementById("drawerBackdrop");
+      const isOpen = drawer.classList.contains("open");
+      if (isOpen) {
+        closeDrawer();
+      } else {
+        drawer.classList.add("open");
+        backdrop.classList.add("open");
+      }
+    }
+
+    function closeDrawer() {
+      document.getElementById("navDrawer").classList.remove("open");
+      document.getElementById("drawerBackdrop").classList.remove("open");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeDrawer();
+        closeBackupModal();
+      }
+    });
+
+    function switchTab(tabName) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.getElementById("view-" + tabName).classList.add("active");
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      btnEl.classList.add("active");
+      const targetView = document.getElementById("view-" + tabName);
+      if (targetView) targetView.classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+
+      document.querySelectorAll(".drawer-item[data-tab]").forEach(d => {
+        d.classList.toggle("active", d.dataset.tab === tabName);
+      });
+
+      document.getElementById("headerTitle").textContent = TAB_TITLES[tabName] || "Trainingsplan";
+
+      if (tabName === "home") {
+        renderHomeDashboard();
+      }
+    }
+
+    function quickJumpPhase(phaseKey) {
+      appState.phase = phaseKey;
+      const maxWeek = phaseKey === "w1_2" ? 2 : 4;
+      if (appState.week > maxWeek) appState.week = 1;
+      saveState();
+      syncControlsUI();
+      renderWorkout();
+      switchTab("training");
+      closeDrawer();
+    }
+
+    function renderHomeDashboard() {
+      const progLabel = appState.program === "12m" ? "12-Monatsprogramm" : "12-Wochenprogramm";
+      const phaseNames = {
+        w1_2: "Woche 1–2 (Kraftausdauer)",
+        p1: "Phase 1 (Woche 1–4)",
+        p2: "Phase 2 (Woche 5–8)"
+      };
+      const offset = (appState.phase === "p1" || appState.phase === "p2") ? PHASE_SCHEDULES[appState.phase].weekOffset : 0;
+      const displayWeek = appState.week + offset;
+      const btLabel = (appState.phase === "p1" || appState.phase === "p2")
+        ? ` • ${PHASE_SCHEDULES[appState.phase][appState.bodyType].label}`
+        : "";
+
+      document.getElementById("homeStatusSummary").textContent =
+        `${progLabel} • ${phaseNames[appState.phase]} • Woche ${displayWeek}${btLabel}`;
     }
 
     function toggleSimpleAccordion(accId, arrowId) {
@@ -1493,6 +1946,7 @@
       appState.program = document.getElementById("programSelect").value;
       saveState();
       renderWorkout();
+      renderHomeDashboard();
     }
 
     function changePhase() {
@@ -1502,6 +1956,7 @@
       saveState();
       syncControlsUI();
       renderWorkout();
+      renderHomeDashboard();
     }
 
     function setBodyType(bt) {
@@ -1509,6 +1964,7 @@
       saveState();
       syncControlsUI();
       renderWorkout();
+      renderHomeDashboard();
     }
 
     function setWeek(weekNum) {
@@ -1516,6 +1972,7 @@
       saveState();
       syncControlsUI();
       renderWorkout();
+      renderHomeDashboard();
     }
 
     function setSplit(splitKey) {
@@ -1535,13 +1992,11 @@
       document.getElementById("splitTabsWrap").style.display = isPhased ? "grid" : "none";
       document.getElementById("infoAccordion").style.display = isPhased ? "none" : "block";
 
-      // Body Type buttons
       ["ektomorph", "mesomorph", "endomorph"].forEach(bt => {
         const el = document.getElementById("bt-" + bt);
         if (el) el.classList.toggle("active", appState.bodyType === bt);
       });
 
-      // Week buttons
       const weekGrid = document.getElementById("weekSelectorGrid");
       const totalWeeks = isPhased ? 4 : 2;
       const offset = isPhased ? PHASE_SCHEDULES[appState.phase].weekOffset : 0;
@@ -1554,7 +2009,6 @@
       }
       weekGrid.innerHTML = weekBtnsHtml;
 
-      // Split tabs labels & active state
       if (isPhased) {
         const labels = SPLIT_LABELS[appState.phase];
         document.getElementById("splitLabel1").textContent = labels.tag1;
@@ -1783,7 +2237,6 @@
           </div>
         `;
       } else {
-        // Phase 2 Cardio (HIIT 20s/40s, Tabata Mountainclimbers 4 Min, LISS 65-70% Hf Max)
         container.innerHTML = `
           <div class="exercise-card">
             <div class="tag-row"><span class="muscle-tag">Dein Plan – Woche ${displayWeek} (${schedObj.label})</span></div>
@@ -2105,6 +2558,7 @@
             saveState();
             syncControlsUI();
             renderWorkout();
+            renderHomeDashboard();
             closeBackupModal();
             alert("Backup erfolgreich geladen!");
           }
@@ -2118,6 +2572,7 @@
     // INIT
     syncControlsUI();
     renderWorkout();
+    renderHomeDashboard();
     calculate1RM();
     renderLexicon();
   </script>
