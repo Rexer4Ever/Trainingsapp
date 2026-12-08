@@ -1311,7 +1311,7 @@
       </div>
 
       <!-- Split Selector Tabs (Phase 1 & 2) -->
-      <div class="split-tabs" id="splitTabsWrap" style="display:none;">
+     <div class="split-tabs" id="splitTabsWrap" style="display:none;"></div>
         <button class="split-tab" id="split-tag1" onclick="setSplit('tag1')">
           <small>Tag 1</small><span id="splitLabel1">Brust / Bizeps</span>
         </button>
@@ -1459,7 +1459,7 @@
       </div>
     </div>
   </div>
-
+<script src="phase3.js"></script>
   <script>
     // ==========================================
     // PROGRAMMDATEN (3.0 REVOLUTION)
@@ -1824,7 +1824,31 @@
         }
       }
     };
+if (window.PHASE3_SPLITS) Object.assign(WORKOUT_SPLITS, window.PHASE3_SPLITS);
+    if (window.PHASE3_SCHEDULE) PHASE_SCHEDULES.p3 = window.PHASE3_SCHEDULE;
 
+    const PHASE_TABS = {
+      p1: [
+        { key: "tag1", sub: "Tag 1", label: "Brust / Bizeps" },
+        { key: "tag2", sub: "Tag 2", label: "Beine / Bauch" },
+        { key: "tag3", sub: "Tag 3", label: "Rücken / Triceps" },
+        { key: "cardio", sub: "Ausdauer", label: "Cardio (LISS/HIIT)" }
+      ],
+      p2: [
+        { key: "tag1", sub: "Tag 1", label: "Pull" },
+        { key: "tag2", sub: "Tag 2", label: "Beine / Bauch" },
+        { key: "tag3", sub: "Tag 3", label: "Push" },
+        { key: "cardio", sub: "Ausdauer", label: "Cardio (HIIT/Tabata)" }
+      ],
+      p3: [
+        { key: "tag1", sub: "Tag 1", label: "Beine / Bauch" },
+        { key: "tag2", sub: "Tag 2", label: "Brust" },
+        { key: "tag3", sub: "Tag 3", label: "Rücken" },
+        { key: "tag4", sub: "Tag 4", label: "Schultern" },
+        { key: "tag5", sub: "Tag 5", label: "Arme / Bauch" },
+        { key: "cardio", sub: "Ausdauer", label: "Cardio" }
+      ]
+    };
     // ==========================================
     // STATE & LOCALSTORAGE
     // ==========================================
@@ -1920,18 +1944,18 @@
       closeDrawer();
     }
 
-    function renderHomeDashboard() {
+function renderHomeDashboard() {
       const progLabel = appState.program === "12m" ? "12-Monatsprogramm" : "12-Wochenprogramm";
       const phaseNames = {
         w1_2: "Woche 1–2 (Kraftausdauer)",
         p1: "Phase 1 (Woche 1–4)",
-        p2: "Phase 2 (Woche 5–8)"
+        p2: "Phase 2 (Woche 5–8)",
+        p3: "Phase 3 (Woche 9–12)"
       };
-      const offset = (appState.phase === "p1" || appState.phase === "p2") ? PHASE_SCHEDULES[appState.phase].weekOffset : 0;
+      const isPhased = !!PHASE_SCHEDULES[appState.phase];
+      const offset = isPhased ? PHASE_SCHEDULES[appState.phase].weekOffset : 0;
       const displayWeek = appState.week + offset;
-      const btLabel = (appState.phase === "p1" || appState.phase === "p2")
-        ? ` • ${PHASE_SCHEDULES[appState.phase][appState.bodyType].label}`
-        : "";
+      const btLabel = isPhased ? ` • ${PHASE_SCHEDULES[appState.phase][appState.bodyType].label}` : "";
 
       document.getElementById("homeStatusSummary").textContent =
         `${progLabel} • ${phaseNames[appState.phase]} • Woche ${displayWeek}${btLabel}`;
@@ -1954,6 +1978,10 @@
       appState.phase = document.getElementById("phaseSelect").value;
       const maxWeek = appState.phase === "w1_2" ? 2 : 4;
       if (appState.week > maxWeek) appState.week = 1;
+      const validTabs = PHASE_TABS[appState.phase];
+      if (validTabs && !validTabs.some(t => t.key === appState.split)) {
+        appState.split = "tag1";
+      }
       saveState();
       syncControlsUI();
       renderWorkout();
@@ -1987,7 +2015,7 @@
       document.getElementById("programSelect").value = appState.program;
       document.getElementById("phaseSelect").value = appState.phase;
 
-      const isPhased = appState.phase === "p1" || appState.phase === "p2";
+      const isPhased = !!PHASE_SCHEDULES[appState.phase];
       document.getElementById("bodyTypeWrap").style.display = isPhased ? "block" : "none";
       document.getElementById("weekScheduleAccordion").style.display = isPhased ? "block" : "none";
       document.getElementById("splitTabsWrap").style.display = isPhased ? "grid" : "none";
@@ -2005,28 +2033,22 @@
       let weekBtnsHtml = "";
       for (let w = 1; w <= totalWeeks; w++) {
         const displayWeek = w + offset;
-        const subText = offset > 0 ? `<small>P2-W${w}</small>` : "";
+        const subText = offset > 0 ? `<small>${appState.phase.toUpperCase()}-W${w}</small>` : "";
         weekBtnsHtml += `<button class="seg-btn ${appState.week === w ? 'active' : ''}" onclick="setWeek(${w})">Woche ${displayWeek}${subText}</button>`;
       }
       weekGrid.innerHTML = weekBtnsHtml;
 
       if (isPhased) {
-        const labels = SPLIT_LABELS[appState.phase];
-        document.getElementById("splitLabel1").textContent = labels.tag1;
-        document.getElementById("splitLabel2").textContent = labels.tag2;
-        document.getElementById("splitLabel3").textContent = labels.tag3;
-        document.getElementById("splitLabel4").textContent = labels.cardio;
+        const tabs = PHASE_TABS[appState.phase] || [];
+        if (!tabs.some(t => t.key === appState.split)) appState.split = "tag1";
+        document.getElementById("splitTabsWrap").innerHTML = tabs.map(t => `
+          <button class="split-tab ${appState.split === t.key ? 'active' : ''}" onclick="setSplit('${t.key}')">
+            <small>${t.sub}</small><span>${t.label}</span>
+          </button>
+        `).join("");
       }
-
-      ["tag1", "tag2", "tag3", "cardio"].forEach(sp => {
-        const el = document.getElementById("split-" + sp);
-        if (el) el.classList.toggle("active", appState.split === sp);
-      });
     }
 
-    // ==========================================
-    // RENDER 7-DAY SCHEDULE (PHASE 1 & PHASE 2)
-    // ==========================================
     function renderPhaseWeekSchedule() {
       const phaseData = PHASE_SCHEDULES[appState.phase];
       const schedObj = phaseData[appState.bodyType];
@@ -2052,15 +2074,21 @@
           tasksHtml += `<span class="day-rest-text">🛌 Ruhetag</span>`;
         }
 
-        const dietHtml = d.diet
+        const dietBadge = d.diet
           ? `<span class="diet-pill ${d.diet === 'Ladetag' ? 'diet-ladetag' : 'diet-lowcarb'}">${d.diet}</span>`
-          : `<span></span>`;
+          : "";
+        const carbsBadge = d.carbsEvening
+          ? `<span class="diet-pill" style="font-size:10px; padding:2px 6px; ${d.carbsEvening === 'Ja' ? 'background:var(--success-soft); color:var(--success); border:1px solid rgba(16,185,129,0.3);' : 'background:var(--surface); color:var(--text-muted); border:1px solid var(--border);'}">🌙 Carbs abends: ${d.carbsEvening}</span>`
+          : "";
 
         return `
           <div class="day-row ${isDone ? 'day-done' : ''}">
             <span class="day-badge">Tag ${d.day}</span>
             <div class="day-tasks">${tasksHtml}</div>
-            ${dietHtml}
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+              ${dietBadge}
+              ${carbsBadge}
+            </div>
             <button class="check-btn" onclick="toggleDayCheck('${checkKey}')">✓</button>
           </div>
         `;
@@ -2078,13 +2106,10 @@
       document.getElementById("exerciseContainer").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    // ==========================================
-    // RENDER WORKOUT OR CARDIO
-    // ==========================================
     function renderWorkout() {
       const container = document.getElementById("exerciseContainer");
       const progressWrap = document.getElementById("progressWrap");
-      const isPhased = appState.phase === "p1" || appState.phase === "p2";
+      const isPhased = !!PHASE_SCHEDULES[appState.phase];
 
       if (isPhased) {
         renderPhaseWeekSchedule();
@@ -2126,15 +2151,20 @@
             </div>
           `;
         } else {
+          const isPyramid = Array.isArray(spec.pyramid);
+          const numSets = isPyramid ? spec.pyramid.length : spec.sets;
+
           setsHtml = `<div class="sets-list">`;
-          for (let i = 0; i < spec.sets; i++) {
+          for (let i = 0; i < numSets; i++) {
             totalSets += 1;
             const logKey = `${appState.program}_${appState.phase}_w${appState.week}_${ex.id}_s${i}`;
             const entry = appState.logs[logKey] || { weight: "", reps: "", done: false };
             if (entry.done) doneSets += 1;
             else allDoneForEx = false;
 
-            const secondPlaceholder = spec.type === "time" ? "Sek." : `Ziel: ${spec.reps}`;
+            const secondPlaceholder = isPyramid
+              ? `Ziel: ${spec.pyramid[i]}`
+              : (spec.type === "time" ? "Sek." : `Ziel: ${spec.reps}`);
 
             setsHtml += `
               <div class="set-row ${entry.done ? 'done' : ''}">
@@ -2158,10 +2188,14 @@
           ? `<span class="plus-kg-tag">⚡ ${spec.plusKg} steigern</span>`
           : "";
 
+        const goalDisplay = Array.isArray(spec.pyramid)
+          ? `${spec.label} (Pyramide)`
+          : `${spec.sets} × ${spec.reps}${spec.plusKg ? ' ' + spec.plusKg : ''}`;
+
         const metaHtml = spec.type === "mobility"
           ? `<div class="ex-meta"><span class="meta-badge">Zeitpunkt: <strong>${spec.reps}</strong></span></div>`
           : `<div class="ex-meta">
-               <span class="meta-badge">Ziel: <strong>${spec.sets} × ${spec.reps}${spec.plusKg ? ' ' + spec.plusKg : ''}</strong></span>
+               <span class="meta-badge">Ziel: <strong>${goalDisplay}</strong></span>
                <span class="meta-badge">Intensität: <strong>${ex.intensity}${ex.intensity.includes('%') ? ' 1RM' : ''}</strong></span>
                <span class="meta-badge">Pause: <strong>${ex.restLabel}</strong></span>
              </div>`;
@@ -2207,7 +2241,6 @@
             <div class="ex-title" style="margin-bottom: 10px;">Geplante Cardio-Einheiten</div>
             <div class="ex-meta">${plannedHtml}</div>
           </div>
-
           <div class="exercise-card">
             <div class="tag-row"><span class="muscle-tag">LISS Cardio</span></div>
             <div class="ex-title" style="margin-bottom: 8px;">Crosstrainer oder zügiger Spaziergang</div>
@@ -2217,7 +2250,6 @@
               <span class="meta-badge">Dauer: <strong>Siehe Wochenplan</strong></span>
             </div>
           </div>
-
           <div class="exercise-card">
             <div class="tag-row"><span class="muscle-tag">HIIT Intervalltraining (Phase 1)</span></div>
             <div class="ex-title" style="margin-bottom: 8px;">Crosstrainer (10 Sek. Vollgas / 50 Sek. langsam)</div>
@@ -2226,7 +2258,6 @@
               <span class="meta-badge">Erholung: <strong>50 Sec. langsam</strong></span>
               <span class="meta-badge">Dauer: <strong>Siehe Wochenplan</strong></span>
             </div>
-
             <div class="hiit-box">
               <div style="font-size: 13px; font-weight: 700;">⏱ HIIT-Timer starten (10s Vollgas / 50s langsam):</div>
               <div class="hiit-btns cols-3">
@@ -2237,14 +2268,13 @@
             </div>
           </div>
         `;
-      } else {
+      } else if (appState.phase === "p2") {
         container.innerHTML = `
           <div class="exercise-card">
             <div class="tag-row"><span class="muscle-tag">Dein Plan – Woche ${displayWeek} (${schedObj.label})</span></div>
             <div class="ex-title" style="margin-bottom: 10px;">Geplante Cardio-Einheiten</div>
             <div class="ex-meta">${plannedHtml}</div>
           </div>
-
           <div class="exercise-card">
             <div class="tag-row"><span class="muscle-tag">HIIT Intervalltraining (Phase 2)</span></div>
             <div class="ex-title" style="margin-bottom: 8px;">Crosstrainer (20 Sek. Vollgas / 40 Sek. langsam)</div>
@@ -2253,7 +2283,6 @@
               <span class="meta-badge">Erholung: <strong>40 Sec. langsam</strong></span>
               <span class="meta-badge">Dauer: <strong>Siehe Wochenplan</strong></span>
             </div>
-
             <div class="hiit-box">
               <div style="font-size: 13px; font-weight: 700;">⏱ HIIT-Timer starten (20s Vollgas / 40s langsam):</div>
               <div class="hiit-btns cols-4">
@@ -2264,7 +2293,6 @@
               </div>
             </div>
           </div>
-
           <div class="exercise-card">
             <div class="tag-row"><span class="muscle-tag">Tabata</span></div>
             <div class="ex-title" style="margin-bottom: 8px;">Mountainclimbers</div>
@@ -2273,7 +2301,6 @@
               <span class="meta-badge">Pause: <strong>10 Sec.</strong></span>
               <span class="meta-badge">Dauer: <strong>4 Minuten (8 Runden)</strong></span>
             </div>
-
             <div class="hiit-box">
               <div style="font-size: 13px; font-weight: 700;">🔥 Tabata-Timer starten (20s Vollgas / 10s Pause):</div>
               <div class="hiit-btns" style="grid-template-columns: 1fr;">
@@ -2281,7 +2308,6 @@
               </div>
             </div>
           </div>
-
           <div class="exercise-card">
             <div class="tag-row"><span class="muscle-tag">LISS Cardio</span></div>
             <div class="ex-title" style="margin-bottom: 8px;">Schneller Spaziergang oder Crosstrainer</div>
@@ -2289,6 +2315,56 @@
               <span class="meta-badge">Intensität: <strong>65% - 70% Hf Max</strong></span>
               <span class="meta-badge">Pause: <strong>Durchgehend (X)</strong></span>
               <span class="meta-badge">Dauer: <strong>Siehe Wochenplan</strong></span>
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="exercise-card">
+            <div class="tag-row"><span class="muscle-tag">Dein Plan – Woche ${displayWeek} (${schedObj.label})</span></div>
+            <div class="ex-title" style="margin-bottom: 10px;">Geplante Cardio-Einheiten</div>
+            <div class="ex-meta">${plannedHtml}</div>
+          </div>
+          <div class="exercise-card">
+            <div class="tag-row"><span class="muscle-tag">LISS Cardio (Phase 3)</span></div>
+            <div class="ex-title" style="margin-bottom: 8px;">Gehen auf dem Laufband mit Steigung</div>
+            <div class="ex-meta">
+              <span class="meta-badge">Intensität: <strong>65% - 70% Hf Max</strong></span>
+              <span class="meta-badge">Pause: <strong>Durchgehend (X)</strong></span>
+              <span class="meta-badge">Dauer: <strong>Siehe Wochenplan</strong></span>
+            </div>
+          </div>
+          <div class="exercise-card">
+            <div class="tag-row"><span class="muscle-tag">Tabata (Phase 3)</span></div>
+            <div class="ex-title" style="margin-bottom: 8px;">Burpees</div>
+            <div class="ex-meta">
+              <span class="meta-badge">Intensität: <strong>Körpergewicht (20s Vollgas)</strong></span>
+              <span class="meta-badge">Pause: <strong>10 Sec.</strong></span>
+              <span class="meta-badge">Dauer: <strong>4 Minuten (8 Runden)</strong></span>
+            </div>
+            <div class="hiit-box">
+              <div style="font-size: 13px; font-weight: 700;">🔥 Burpees Tabata-Timer starten (20s Vollgas / 10s Pause):</div>
+              <div class="hiit-btns" style="grid-template-columns: 1fr;">
+                <button class="hiit-start-btn" onclick="startIntervalTimer(4*60, 20, 10, 'Tabata Burpees')">4 Min. Tabata starten (8 Runden)</button>
+              </div>
+            </div>
+          </div>
+          <div class="exercise-card">
+            <div class="tag-row"><span class="muscle-tag">HIIT Intervalltraining (Phase 3)</span></div>
+            <div class="ex-title" style="margin-bottom: 8px;">Crosstrainer (20 Sek. Vollgas / 40 Sek. Langsam)</div>
+            <div class="ex-meta">
+              <span class="meta-badge">Belastung: <strong>20 Sec. Vollgas</strong></span>
+              <span class="meta-badge">Erholung: <strong>40 Sec. Langsam</strong></span>
+              <span class="meta-badge">Dauer: <strong>Siehe Wochenplan</strong></span>
+            </div>
+            <div class="hiit-box">
+              <div style="font-size: 13px; font-weight: 700;">⏱ HIIT-Timer starten (20s Vollgas / 40s langsam):</div>
+              <div class="hiit-btns cols-4">
+                <button class="hiit-start-btn" onclick="startIntervalTimer(8*60, 20, 40, 'HIIT')">8 Min.</button>
+                <button class="hiit-start-btn" onclick="startIntervalTimer(10*60, 20, 40, 'HIIT')">10 Min.</button>
+                <button class="hiit-start-btn" onclick="startIntervalTimer(12*60, 20, 40, 'HIIT')">12 Min.</button>
+                <button class="hiit-start-btn" onclick="startIntervalTimer(15*60, 20, 40, 'HIIT')">15 Min.</button>
+              </div>
             </div>
           </div>
         `;
